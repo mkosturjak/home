@@ -184,6 +184,18 @@ details .chip{background:var(--cell)}
 .rec li{padding:12px 0;border-bottom:.5px solid var(--sep)}
 .rec li:last-child{border:0}
 .rec p{background:var(--cell);border-radius:14px;margin:0;padding:14px 16px;white-space:pre-wrap;line-height:1.45}
+.step{flex:none;width:36px;height:36px;border-radius:18px;border:0;background:var(--fill);color:var(--acc);font-size:1.4rem;line-height:1;padding:0 0 3px}
+.note.warn{background:var(--orange-tint);margin:0 0 12px}
+.row .lbl{width:58px;flex:none;color:var(--label2);font-size:.82rem}
+.row b.ph{color:var(--label2)}
+.bud{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:9px 16px;font-size:.94rem}
+.bud i,.dbar{display:block;height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.bud i b,.dbar b{display:block;height:100%;border-radius:4px;background:var(--exp)}
+.bud i.near b,.dbar b.near{background:var(--orange)}
+.bud i.over b,.dbar b.over{background:var(--red)}
+.bud em{font-style:normal;font-size:.82rem;color:var(--label2);font-variant-numeric:tabular-nums}
+.bud em.neg{color:var(--red)}
+.dbar{margin-top:8px}
 .rec .tags{display:flex;gap:6px;flex-wrap:wrap}
 
 /* ---------- Novac ---------- */
@@ -245,7 +257,7 @@ details .chip{background:var(--cell)}
 .wi.on{color:var(--label);font-weight:500}
 .dp .extra{margin-top:6px}
 
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:30;padding:0 8px 0 18px;min-height:46px;border-radius:23px;display:flex;gap:10px;align-items:center;font-size:.94rem;width:max-content;max-width:92vw;color:var(--label)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 88px);z-index:15;padding:0 8px 0 18px;min-height:46px;border-radius:23px;display:flex;gap:10px;align-items:center;font-size:.94rem;width:max-content;max-width:92vw;color:var(--label)}
 .toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .toast button{border:0;background:var(--acc-tint);color:var(--acc);font-weight:600;border-radius:16px;height:32px;padding:0 12px;font-size:.88rem}
 .toast:not(:has(button)){padding-right:18px}
@@ -267,17 +279,17 @@ details .chip{background:var(--cell)}
 <main id="main"></main>
 <div class="dock">
 <nav class="glass" aria-label="Glavni dijelovi">
+  <a href="#danas" data-n="danas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v1.5H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 10.5h20V19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.7 2.7a1 1 0 0 0-1.4.1l-3.2 3.7-1.6-1.6a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.5-.1l3.8-4.5a1 1 0 0 0-.1-1.4z"/></svg>Danas<span class="badge" hidden></span></a>
   <a href="#kupovina" data-n="kupovina"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.6 3.2h2.1c.6 0 1.1.4 1.2 1l.3 1.6h14.4c.8 0 1.3.7 1.1 1.5l-1.6 6.4c-.2.7-.8 1.2-1.5 1.2H8.3l.3 1.5h10a1 1 0 1 1 0 2H7.8c-.6 0-1.1-.4-1.2-1L4 5.2H2.6a1 1 0 1 1 0-2z"/><circle cx="9" cy="20.6" r="1.6"/><circle cx="17.4" cy="20.6" r="1.6"/></svg>Kupovina<span class="badge" hidden></span></a>
   <a href="#smocnica" data-n="smocnica"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a3 3 0 0 1 3 3v4H4V5a3 3 0 0 1 3-3zm1.5 3.2a1 1 0 0 0-1 1v.6a1 1 0 0 0 2 0v-.6a1 1 0 0 0-1-1zM4 10.6h16V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zm4.5 2.6a1 1 0 0 0-1 1v2.6a1 1 0 0 0 2 0v-2.6a1 1 0 0 0-1-1z"/></svg>Smočnica<span class="badge" hidden></span></a>
   <a href="#jelovnik" data-n="jelovnik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 2.2a.9.9 0 0 1 .9.9v5.1h.9V3.1a.9.9 0 0 1 1.8 0v5.1H9.7V3.1a.9.9 0 0 1 1.8 0v5.7a3.3 3.3 0 0 1-2.4 3.2v9a1.2 1.2 0 0 1-2.4 0v-9a3.3 3.3 0 0 1-2.4-3.2V3.1a.9.9 0 0 1 .9-.9zM17.6 2.2c.7 0 1.2.5 1.2 1.2V21a1.2 1.2 0 0 1-2.4 0v-6.4h-1.6a.9.9 0 0 1-.9-1c.2-5.8 1.4-11.4 3.7-11.4z"/></svg>Jelovnik<span class="badge" hidden></span></a>
-  <a href="#poslovi" data-n="kuca"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.2 2.6a1.3 1.3 0 0 1 1.6 0l8.6 6.9a1 1 0 0 1-1.2 1.6l-.6-.5V19a3 3 0 0 1-3 3H7.4a3 3 0 0 1-3-3v-8.4l-.6.5a1 1 0 0 1-1.2-1.6zm4.3 9.1a1 1 0 0 0-1.4.1l-3.2 3.7-1.6-1.6a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.5-.1l3.8-4.5a1 1 0 0 0-.1-1.4z"/></svg>Kuća<span class="badge" hidden></span></a>
   <a href="#troskovi" data-n="troskovi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14a3 3 0 0 1 3 3v1.2H2V7a3 3 0 0 1 3-3zM2 10.4h20V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.5 4.2a1 1 0 1 0 0 2h2.5a1 1 0 1 0 0-2z"/></svg>Novac<span class="badge" hidden></span></a>
 </nav>
 <button class="fab glass" id="fab" type="button" aria-label="Dodaj" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.7';
+const VERZIJA = 'v.27.11.12';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -299,6 +311,7 @@ function rel(n){ if (n === 0) return 'danas'; if (n === 1) return 'sutra'; if (n
   return n < 0 ? 'prije ' + (-n) + ' ' + danaW(-n) : 'za ' + n + ' ' + danaW(n); }
 const MJ = ['siječanj','veljača','ožujak','travanj','svibanj','lipanj','srpanj','kolovoz','rujan','listopad','studeni','prosinac'];
 const DANI = ['Pon','Uto','Sri','Čet','Pet','Sub','Ned'];
+const MJ_LOK = ['siječnju','veljači','ožujku','travnju','svibnju','lipnju','srpnju','kolovozu','rujnu','listopadu','studenom','prosincu'];
 const MJ_GEN = ['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];
 const DAN_DUG = ['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'];
 const DAN_U = ['u nedjelju','u ponedjeljak','u utorak','u srijedu','u četvrtak','u petak','u subotu'];
@@ -317,13 +330,28 @@ const low = s => String(s || '').trim().toLowerCase();
 const KEY = 'dom-v1', URL_KEY = 'dom-sheets-url', TAJNA_KEY = 'dom-tajna', OSOBE_KEY = 'dom-osobe';
 const COLS = {
   kupovina: ['id','naziv','kolicina','odjel','kupljeno','vrijeme'],
-  smocnica: ['id','naziv','kolicina','mjesto','istjece'],
+  smocnica: ['id','naziv','kolicina','mjesto','istjece','minimum'],
   jelovnik: ['id','datum','obrok','recept','tekst'],
   recepti:  ['id','naziv','porcije','sastojci','upute','oznake'],
   poslovi:  ['id','naziv','svakih','zadnje','tko'],
   rokovi:   ['id','naziv','datum','kategorija','podsjeti','ponavlja','napomena'],
   troskovi: ['id','datum','iznos','kategorija','opis','platio'],
+  stalni:   ['id','naziv','iznos','kategorija','dan','platio','zadnji'],
+  budzet:   ['id','iznos'],
 };
+// nazivi listova i stupaca u Google tablici (skripta ih prima od aplikacije)
+const SHEME = {
+  kupovina: ['Kupovina', ['Id','Naziv','Količina','Odjel','Kupljeno','Vrijeme']],
+  smocnica: ['Smočnica', ['Id','Naziv','Količina','Mjesto','Istječe','Najmanje']],
+  jelovnik: ['Jelovnik', ['Id','Datum','Obrok','Recept','Tekst']],
+  recepti:  ['Recepti', ['Id','Naziv','Porcije','Sastojci','Upute','Oznake']],
+  poslovi:  ['Poslovi', ['Id','Naziv','Svakih dana','Zadnje','Tko']],
+  rokovi:   ['Rokovi', ['Id','Naziv','Datum','Kategorija','Podsjeti dana ranije','Ponavlja (mjeseci)','Napomena']],
+  troskovi: ['Troškovi', ['Id','Datum','Iznos','Kategorija','Opis','Platio']],
+  stalni:   ['Stalni troškovi', ['Id','Naziv','Iznos','Kategorija','Dan u mjesecu','Tko','Zadnji mjesec']],
+  budzet:   ['Budžet', ['Kategorija','Mjesečni iznos']],
+};
+const NOVO = ['stalni','budzet'];   // traže novu skriptu (Code.gs)
 const COLL = Object.keys(COLS);
 
 let data = null;
@@ -333,6 +361,7 @@ COLL.forEach(k => { data.c[k] ||= {}; data.dirty[k] ||= {}; });
 
 let sheetUrl = localStorage.getItem(URL_KEY) || '';
 let tajna = localStorage.getItem(TAJNA_KEY) || '';
+let serverVer = Number(localStorage.getItem('dom-server') || 0);
 let osobe = (localStorage.getItem(OSOBE_KEY) || '').split(',').map(s => s.trim()).filter(Boolean);
 
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} }
@@ -369,11 +398,16 @@ async function push(){
       for (const k of COLL) if (Object.keys(data.dirty[k]).length){ sent[k] = {...data.dirty[k]}; payload[k] = toRows(k); }
       if (!Object.keys(payload).length) break;
       const res = await fetch(sheetUrl, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify({k: tajna, base: data.base, data: payload}) });
+        body: JSON.stringify({k: tajna, base: data.base, data: payload, sheme: SHEME}) });
       const out = await res.json();
       if (out.ok){
         data.base = out.updated;
-        for (const k in sent) for (const id in sent[k]) if (data.dirty[k][id] === sent[k][id]) delete data.dirty[k][id];
+        if (out.server) setServer(out.server);
+        for (const k in sent) for (const id in sent[k]) {
+          // stara skripta ne sprema nove podatke: ostavi ih za slanje dok se Code.gs ne zamijeni
+          if (serverVer < 2 && (NOVO.includes(k) || (k === 'smocnica' && num(data.c.smocnica[id]?.minimum)))) continue;
+          if (data.dirty[k][id] === sent[k][id]) delete data.dirty[k][id];
+        }
         persist(); lastErr = ''; lastOk = Date.now(); break;
       }
       if (out.conflict){ merge(out.data, out.updated); continue; }
@@ -389,10 +423,12 @@ async function pull(){
     const u = sheetUrl + (tajna ? (sheetUrl.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(tajna) : '');
     const out = await (await fetch(u)).json();
     if (!out.ok) throw new Error(out.error || 'Nepoznata greška');
+    setServer(out.server || 1);
     if (out.updated > data.base) merge(out.data, out.updated);
     lastErr = ''; lastOk = Date.now();
   } catch (e) { lastErr = opisGreske(e); }
   setStatus();
+  odrzavanje();
   if (isDirty() && !timer) push();
 }
 
@@ -401,10 +437,13 @@ function opisGreske(e){
   if (!navigator.onLine) return 'offline';
   if (/šifra/i.test(m)) return 'Šifra se ne podudara. U Postavke upiši točno istu šifru kao u retku TAJNA u skripti (razlikuju se velika i mala slova). Ako si šifru dodao/la u skriptu nakon implementacije, napravi novu verziju skripte.';
   if (/JSON|Unexpected token|SyntaxError|did not match the expected pattern/i.test(m)) return 'Link ne vraća podatke aplikacije. Provjeri da si kopirao/la „URL web-aplikacije” koji završava s /exec i da si kod spremio/la prije implementacije.';
-  if (/fetch|Load failed|NetworkError|network/i.test(m)) return 'Ne mogu se spojiti na skriptu. U implementaciji mora pisati „Izvrši kao: Ja” i „Tko ima pristup: Bilo tko”.';
+  if (/fetch|Load failed|NetworkError|network/i.test(m)) return 'Ne mogu se spojiti na skriptu. Dodirni „Provjeri vezu” ispod za detalje.';
   if (/doGet|doPost|function not found|nije pronađena/i.test(m)) return 'Skripta nema potrebne funkcije. Zalijepi cijeli Code.gs, spremi i napravi novu verziju implementacije.';
   return m;
 }
+function setServer(v){ if (v !== serverVer){ serverVer = v; localStorage.setItem('dom-server', String(v)); } }
+const staraSkripta = () => sheetUrl && lastOk && serverVer < 2;
+const staraNote = () => staraSkripta() ? `<div class="note warn">Skripta u Google tablici je stara verzija, pa se stalni troškovi, budžet i zalihe za sada spremaju samo na ovom mobitelu. Zamijeni Code.gs novom verzijom i napravi novu verziju implementacije.</div>` : '';
 function setStatus(){
   const b = $('#sync'), dot = $('.dot', b), t = $('span', b);
   let cls = '', txt = 'lokalno';
@@ -439,16 +478,19 @@ const VIEWS = {
   jelovnik: {title:'Jelovnik', nav:'jelovnik', draw:vJelovnik},
   recepti:  {title:'Recepti', nav:'jelovnik', draw:vRecepti, fab:()=>editRecept()},
   recept:   {title: id => get('recepti', id)?.naziv || 'Recept', nav:'jelovnik', draw:vRecept, back:['recepti','Recepti']},
-  poslovi:  {title:'Kućni poslovi', nav:'kuca', draw:vPoslovi, fab:()=>editPosao()},
-  rokovi:   {title:'Rokovi', nav:'kuca', draw:vRokovi, fab:()=>editRok()},
+  danas:    {title:'Danas', nav:'danas', draw:vDanas},
+  poslovi:  {title:'Kućni poslovi', nav:'danas', draw:vPoslovi, fab:()=>editPosao()},
+  rokovi:   {title:'Rokovi', nav:'danas', draw:vRokovi, fab:()=>editRok()},
+  kuhaj:    {title:'Što mogu skuhati', nav:'jelovnik', draw:vKuhaj},
   troskovi: {title:'Novac', nav:'troskovi', draw:vTroskovi, fab:()=>editTrosak()},
+  stalni:   {title:'Stalni troškovi', nav:'troskovi', draw:vStalni, fab:()=>editStalni(), back:['troskovi','Novac']},
   postavke: {title:'Postavke', nav:'', draw:vPostavke, back:['','Natrag']},
 };
-let cur = {view:'kupovina', arg:null};
+let cur = {view:'danas', arg:null};
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const i = h.indexOf('-'); const v = i < 0 ? h : h.slice(0, i); const arg = i < 0 ? null : h.slice(i + 1);
-  cur = VIEWS[v] ? {view:v, arg} : {view:'kupovina', arg:null};
+  cur = VIEWS[v] ? {view:v, arg} : {view:'danas', arg:null};
   scrollTo(0, 0); draw(); onScroll();
 }
 addEventListener('hashchange', route);
@@ -473,7 +515,7 @@ addEventListener('scroll', onScroll, {passive: true});
 function badges(){
   const set = (n, v) => { const b = $(`nav a[data-n="${n}"] .badge`); b.hidden = !v; b.textContent = v; };
   set('smocnica', all('smocnica').filter(r => { const d = daysFrom(r.istjece); return d !== null && d <= 3; }).length);
-  set('kuca', all('poslovi').filter(r => posaoDue(r) <= 0).length +
+  set('danas', all('poslovi').filter(r => posaoDue(r) <= 0).length +
               all('rokovi').filter(r => { const d = daysFrom(r.datum); return d !== null && d <= num(r.podsjeti || 14); }).length);
 }
 
@@ -624,7 +666,7 @@ function vKupovina(){
       `<div class="row"><button class="chk" data-act="kupi" data-id="${r.id}" aria-label="Kupljeno: ${esc(r.naziv)}"></button>
        <div class="grow" data-act="uredi-k" data-id="${r.id}"><b>${esc(r.naziv)}</b>${r.kolicina ? `<small>${esc(r.kolicina)}</small>` : ''}</div></div>`).join('') + '</div>';
   });
-  if (act.length) h += `<div class="actions"><button class="link" data-act="podijeli-k">Podijeli popis</button></div>`;
+  h += `<div class="actions">${act.length ? '<button class="link" data-act="podijeli-k">Podijeli popis</button>' : ''}<button class="link" data-act="racun">Upiši račun</button></div>`;
   if (sleep.length) h += `<details ${ui.sleepOpen ? 'open' : ''} id="sleep"><summary>Ranije kupljeno (${sleep.length})</summary><div class="chips">${
     sleep.slice(0, 60).map(r => `<button class="chip" data-act="vrati" data-id="${r.id}">+ ${esc(r.naziv)}</button>`).join('')}</div></details>`;
   return h;
@@ -645,9 +687,29 @@ ACT['kupi'] = (id, el) => {
   setTimeout(() => {
     const prev = {...get('kupovina', id)};
     put('kupovina', {...prev, kupljeno:'1', vrijeme: new Date().toISOString()});
-    toast('Kupljeno: ' + prev.naziv, () => put('kupovina', prev));
+    // stalna zaliha u smočnici: kupljeno povećava količinu
+    const z = all('smocnica').find(p => num(p.minimum) > 0 && istaNamirnica(p.naziv, prev.naziv));
+    let zPrev = null, msg = 'Kupljeno: ' + prev.naziv;
+    if (z){ zPrev = {...z}; const k = kol(z.kolicina) || {n: 0, u: ''}; const plus = kol(prev.kolicina)?.n || 1;
+      put('smocnica', {...z, kolicina: fmtKol(k.n + plus, k.u)}); msg += `, u smočnici ${fmtKol(k.n + plus, k.u)}`; }
+    toast(msg, () => { put('kupovina', prev); if (zPrev) put('smocnica', zPrev); });
+    if (!all('kupovina').some(r => r.kupljeno !== '1')) setTimeout(zavrsiKupovinu, 450);
   }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
 };
+function zavrsiKupovinu(){
+  const opisi = [...new Set(all('troskovi').filter(r => r.kategorija === 'Hrana' && r.opis).map(r => r.opis))];
+  sheet('Kupovina je gotova', `<p class="cmp" style="margin:0 4px 12px">Upiši iznos s računa i spremit ću ga u Novac.</p>
+    ${field('Iznos (€)', `<input name="iznos" inputmode="decimal" placeholder="0,00" required>`)}
+    ${field('Trgovina', `<input name="opis" list="trg" placeholder="npr. Konzum">`)}<datalist id="trg">${opisi.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
+    ${fieldDiv('Kategorija', chips('kategorija', TR_KAT, 'Hrana'))}
+    ${osobe.length ? fieldDiv('Platio/la', chips('platio', osobe, osobe[0])) : ''}`, {
+    saveLabel: 'Spremi trošak',
+    save: v => { if (!num(v.iznos)) { alert('Upiši iznos, npr. 34,50'); return false; }
+      const r = {id: uid(), datum: today(), iznos: num(v.iznos).toFixed(2), kategorija: v.kategorija || 'Hrana', opis: v.opis || 'Kupovina', platio: v.platio || ''};
+      put('troskovi', r); toast(budzetPoruka(r) || 'Spremljeno u Novac: ' + eur(num(r.iznos))); },
+  });
+}
+ACT['racun'] = () => zavrsiKupovinu();
 ACT['vrati'] = id => { const r = get('kupovina', id); put('kupovina', {...r, kupljeno:'', vrijeme: new Date().toISOString()}); };
 ACT['podijeli-k'] = () => {
   const act = all('kupovina').filter(r => r.kupljeno !== '1');
@@ -684,8 +746,11 @@ function vSmocnica(){
   const list = items.filter(r => ui.filter === 'Sve' || r.mjesto === ui.filter)
     .sort((a, b) => (a.istjece || '9999').localeCompare(b.istjece || '9999') || a.naziv.localeCompare(b.naziv, 'hr'));
   if (!list.length) return h + empty('Ovdje još nema ništa', 'Dodaj namirnice s rokom trajanja da znaš što prvo potrošiti. Gumb + je dolje desno.');
-  return h + '<div class="list">' + list.map(r => `<div class="row"><div class="grow" data-act="uredi-s" data-id="${r.id}"><b>${esc(r.naziv)}</b>
-    <small>${[r.kolicina, ui.filter === 'Sve' ? r.mjesto : ''].filter(Boolean).map(esc).join(', ')}</small></div>${expTag(r.istjece)}</div>`).join('') + '</div>';
+  return h + staraNote() + '<div class="list">' + list.map(r => { const min = num(r.minimum);
+    return `<div class="row"><div class="grow" data-act="uredi-s" data-id="${r.id}"><b>${esc(r.naziv)}</b>
+    <small>${[r.kolicina || (min ? '0' : ''), ui.filter === 'Sve' ? r.mjesto : '', min ? 'najmanje ' + fmtKol(min, '') : ''].filter(Boolean).map(esc).join(', ')}</small>
+    ${malo(r) || expTag(r.istjece) ? `<div>${malo(r) ? '<span class="tag warn">malo zalihe</span> ' : ''}${expTag(r.istjece)}</div>` : ''}</div>
+    ${min ? `<button class="step" data-act="s-minus" data-id="${r.id}" aria-label="Potrošeno jedno: ${esc(r.naziv)}">−</button>` : ''}</div>`; }).join('') + '</div>';
 }
 ACT['filter'] = m => { ui.filter = m; draw(); };
 ACT['uredi-s'] = id => editSmocnica(id);
@@ -694,12 +759,38 @@ function editSmocnica(id, preset = {}){
   sheet(id ? 'Namirnica' : 'Nova namirnica', `${field('Naziv', `<input name="naziv" value="${esc(r.naziv)}" required>`)}
     ${field('Količina', `<input name="kolicina" value="${esc(r.kolicina)}" placeholder="npr. 2 kom">`)}
     ${dateField('Istječe', 'istjece', r.istjece, {clear:1, ph:'bez roka'})}
-    ${fieldDiv('Gdje je', chips('mjesto', MJESTA, r.mjesto))}`, {
-    save: v => put('smocnica', {...r, ...v}),
+    ${fieldDiv('Gdje je', chips('mjesto', MJESTA, r.mjesto))}
+    ${field('Uvijek imaj barem', `<input name="minimum" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.minimum)}" placeholder="npr. 2 (prazno = ne pratim)">`)}
+    <p class="cmp" style="margin:-2px 4px 0">Kad količina padne ispod toga, namirnica sama ode na popis za kupovinu.</p>`, {
+    save: v => { const novo = {...r, ...v}; put('smocnica', novo); provjeriZalihu(r, novo); },
     onDel: id ? () => { del('smocnica', id); toast('Obrisano: ' + r.naziv, () => put('smocnica', r)); } : null,
-    extra: id ? [{label:'Potrošeno, stavi na popis za kupovinu', fn: () => { del('smocnica', id); addShopping(r.naziv); toast('Dodano na popis: ' + r.naziv); }}] : [],
+    extra: id ? [{label:'Potrošeno, stavi na popis za kupovinu', fn: () => {
+      if (num(r.minimum)) put('smocnica', {...r, kolicina: fmtKol(0, kol(r.kolicina)?.u || '')}); else del('smocnica', id);
+      addShopping(r.naziv); toast('Dodano na popis: ' + r.naziv); }}] : [],
   });
 }
+
+// --- zaliha i prepoznavanje namirnica ---
+const kol = s => { const m = String(s || '').trim().match(/^(\d+(?:[.,]\d+)?)\s*(.*)$/); return m ? {n: num(m[1]), u: m[2]} : null; };
+const fmtKol = (n, u) => String(Math.round(n * 100) / 100).replace('.', ',') + (u ? ' ' + u : '');
+const malo = r => num(r.minimum) > 0 && (kol(r.kolicina)?.n ?? 0) < num(r.minimum);
+const naPopisu = naziv => all('kupovina').some(k => k.kupljeno !== '1' && istaNamirnica(naziv, k.naziv));
+const stems = name => low(name).split(/[^a-z0-9čćđšž]+/).filter(w => w.length > 2).map(w => w.slice(0, Math.max(3, w.length - 2)));
+function istaNamirnica(pantryName, line){ const st = stems(pantryName), n = low(line); return st.length > 0 && st.every(x => n.includes(x)); }
+const OSNOVNO = ['sol','soli','papar','papra','voda','vode','vodu','ulje','ulja'];
+const osnovno = line => low(line).split(/[^a-zčćđšž]+/).some(w => OSNOVNO.includes(w));
+const imaUSmocnici = line => all('smocnica').find(p => kol(p.kolicina)?.n !== 0 && istaNamirnica(p.naziv, line));
+function provjeriZalihu(prije, poslije){
+  if (malo(poslije) && !malo(prije) && !naPopisu(poslije.naziv)){ addShopping(poslije.naziv); toast(`Malo zalihe: ${poslije.naziv} je na popisu za kupovinu`); }
+}
+ACT['s-minus'] = id => {
+  const r = get('smocnica', id), k = kol(r.kolicina) || {n: 0, u: ''};
+  if (k.n <= 0) return toast(r.naziv + ': nema više zalihe');
+  const novo = {...r, kolicina: fmtKol(Math.max(0, k.n - 1), k.u)};
+  put('smocnica', novo);
+  if (malo(novo) && !malo(r) && !naPopisu(r.naziv)){ addShopping(r.naziv); toast(`${r.naziv}: ostalo ${novo.kolicina}, dodano na popis`, () => put('smocnica', r)); }
+  else toast(`${r.naziv}: ostalo ${novo.kolicina}`, () => put('smocnica', r));
+};
 
 /* ================= JELOVNIK + RECEPTI ================= */
 const OBROCI = ['Ručak','Večera'];
@@ -709,7 +800,7 @@ function slotText(s){ if (!s) return ''; const rc = s.recept && get('recepti', s
 function vJelovnik(){
   const start = weekStart(ui.week), end = addDays(start, 6);
   const t = today();
-  let h = seg([['jelovnik','Tjedan'],['recepti','Recepti']], 'jelovnik');
+  let h = seg(JEL_SEG, 'jelovnik');
   h += `<div class="week-nav"><button class="icon-btn" data-act="tj" data-id="-1" aria-label="Prethodni tjedan">‹</button>
     <b>${parseD(start).getDate()}. ${parseD(start).getMonth()+1}. – ${fmtD(end)}</b>
     <button class="icon-btn" data-act="tj" data-id="1" aria-label="Sljedeći tjedan">›</button></div>`;
@@ -719,15 +810,30 @@ function vJelovnik(){
       OBROCI.map(o => { const s = get('jelovnik', d + '_' + o); const txt = slotText(s);
         return `<button class="slot" data-act="slot" data-id="${d}_${o}"><small>${o}</small><span class="${txt ? '' : 'ph'}">${txt ? esc(txt) : 'Dodaj'}</span></button>`; }).join('') + '</div></div>';
   }
-  h += `<button class="btn primary wide" data-act="tj-popis">Sastojke za ovaj tjedan stavi na popis</button>`;
+  h += `<button class="btn primary wide" data-act="tj-popis">Sastojke za ovaj tjedan stavi na popis</button>
+    <button class="btn ghost wide" data-act="tj-kopiraj">Kopiraj prethodni tjedan</button>`;
   return h;
 }
 ACT['tj'] = n => { ui.week += Number(n); draw(); };
+ACT['tj-kopiraj'] = () => {
+  const start = weekStart(ui.week); let n = 0;
+  for (let i = 0; i < 7; i++) for (const o of OBROCI){
+    const src = get('jelovnik', addDays(start, i - 7) + '_' + o), d = addDays(start, i), id = d + '_' + o;
+    if (src && !get('jelovnik', id)){ data.c.jelovnik[id] = {...src, id, datum: d}; mark('jelovnik', id); n++; }
+  }
+  if (n) { saved(); toast(`Kopirano obroka: ${n}`); } else toast('Nema ničega za kopirati: prethodni tjedan je prazan ili su dani već popunjeni');
+};
 ACT['slot'] = sid => {
   const [d, o] = sid.split('_');
   const s = get('jelovnik', sid) || {id: sid, datum: d, obrok: o, recept:'', tekst:''};
   const rec = all('recepti').sort((a, b) => a.naziv.localeCompare(b.naziv, 'hr'));
   const extra = [];
+  if (rec.length) extra.push({label:'Predloži nasumični recept', fn: () => {
+    const nedavno = new Set(all('jelovnik').filter(j => j.recept && Math.abs(daysFrom(j.datum) ?? 99) <= 14).map(j => j.recept));
+    const pool = rec.filter(r => !nedavno.has(r.id)).length ? rec.filter(r => !nedavno.has(r.id)) : rec;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const sel = $('.sheet select[name=recept]'); sel.value = pick.id; toast('Prijedlog: ' + pick.naziv);
+    return false; }});
   if (s.recept && get('recepti', s.recept)) extra.push({label:'Otvori recept', fn: () => { location.hash = 'recept-' + s.recept; }});
   sheet(`${o} ${DAN_U[parseD(d).getDay()]}, ${parseD(d).getDate()}. ${MJ_GEN[parseD(d).getMonth()]}`,
     `${field('Recept', `<select name="recept"><option value="">bez recepta</option>${rec.map(r => `<option value="${r.id}" ${r.id === s.recept ? 'selected' : ''}>${esc(r.naziv)}</option>`).join('')}</select>`)}
@@ -750,21 +856,20 @@ const sastojci = r => String(r.sastojci || '').split('\n').map(s => s.replace(/^
 
 function ingredientsToList(lines){
   const active = new Set(all('kupovina').filter(r => r.kupljeno !== '1').map(r => low(r.naziv)));
-  const pantry = all('smocnica').map(r => low(r.naziv)).filter(p => p.length > 2);
   const rows = lines.map(l => {
     const n = low(l);
-    const inP = pantry.find(p => n.includes(p.length > 4 ? p.slice(0, -1) : p));
-    return {l, onList: active.has(n), inP};
+    const inP = osnovno(l) ? 'osnovna namirnica' : imaUSmocnici(l)?.naziv;
+    return {l, onList: active.has(n) || all('kupovina').some(k => k.kupljeno !== '1' && stems(k.naziv).length && istaNamirnica(k.naziv, l)), inP};
   });
   sheet('Na popis za kupovinu', '<div class="list">' + rows.map((r, i) => `<label class="cl"><input type="checkbox" name="i${i}" ${!r.onList && !r.inP ? 'checked' : ''}>
-    <span>${esc(r.l)}${r.onList ? '<small>već je na popisu</small>' : r.inP ? `<small>imaš u smočnici: ${esc(r.inP)}</small>` : ''}</span></label>`).join('') + '</div>', {
+    <span>${esc(r.l)}${r.onList ? '<small>već je na popisu</small>' : r.inP ? `<small>${r.inP === 'osnovna namirnica' ? 'osnovna namirnica, vjerojatno je imaš' : 'imaš u smočnici: ' + esc(r.inP)}</small>` : ''}</span></label>`).join('') + '</div>', {
     saveLabel: 'Dodaj',
     save: v => { let n = 0; rows.forEach((r, i) => { if (v['i' + i]) { addShopping(r.l); n++; } }); toast(n ? `Dodano na popis: ${n}` : 'Ništa nije dodano'); },
   });
 }
 
 function vRecepti(){
-  let h = seg([['jelovnik','Tjedan'],['recepti','Recepti']], 'recepti');
+  let h = seg(JEL_SEG, 'recepti');
   const recs = all('recepti');
   if (!recs.length) return h + empty('Još nema recepata', 'Dodaj recepte koje često kuhaš. Iz njih slažeš jelovnik i jednim dodirom šalješ sastojke na popis.');
   h += `<input class="search" id="rq" type="search" placeholder="Traži po nazivu, sastojku ili oznaci" value="${esc(ui.q)}">`;
@@ -810,7 +915,7 @@ const posaoDue = r => { const s = num(r.svakih); if (!s) return 9999; if (!valid
 const STARTER = [['Usisavanje',7],['Kupaonica',7],['Posteljina',14],['Zalijevanje cvijeća',3],['Čišćenje hladnjaka',30],['Filter nape',90],['Odmrzavanje zamrzivača',180]];
 
 function vPoslovi(){
-  let h = seg([['poslovi','Poslovi'],['rokovi','Rokovi']], 'poslovi');
+  let h = seg(KUCA_SEG, 'poslovi');
   const items = all('poslovi').sort((a, b) => posaoDue(a) - posaoDue(b) || a.naziv.localeCompare(b.naziv, 'hr'));
   if (!items.length) return h + empty('Nema poslova', 'Dodaj poslove koji se ponavljaju. Kad nešto napraviš, dodirni Gotovo i brojanje kreće ispočetka.') +
     `<button class="btn ghost wide" data-act="starter">Dodaj uobičajene poslove</button>`;
@@ -838,17 +943,22 @@ function editPosao(id){
   });
 }
 
-const ROK_KAT = ['Auto','Dokumenti','Zdravlje','Kuća','Ljubimac','Pretplate','Ostalo'];
+const KUCA_SEG = [['danas','Pregled'],['poslovi','Poslovi'],['rokovi','Rokovi']];
+const JEL_SEG = [['jelovnik','Tjedan'],['recepti','Recepti'],['kuhaj','Iz smočnice']];
+const GODISNJE = ['Rođendan','Godišnjica'];
+const ROK_KAT = ['Rođendan','Godišnjica','Auto','Dokumenti','Zdravlje','Kuća','Ljubimac','Pretplate','Ostalo'];
 function vRokovi(){
-  let h = seg([['poslovi','Poslovi'],['rokovi','Rokovi']], 'rokovi');
+  let h = seg(KUCA_SEG, 'rokovi');
   const items = all('rokovi').sort((a, b) => (a.datum || '9999').localeCompare(b.datum || '9999'));
-  if (!items.length) return h + empty('Nema rokova', 'Registracija, osiguranje, osobna, putovnica, garancije, cijepljenje ljubimca… Aplikacija pokaže kad se rok približi.');
+  if (!items.length) return h + empty('Nema rokova', 'Registracija, osiguranje, osobna, garancije, rođendani i godišnjice… Aplikacija pokaže kad se rok približi.');
   return h + '<div class="list">' + items.map(r => {
     const d = daysFrom(r.datum), p = num(r.podsjeti || 14);
     const tag = d === null ? '' : d < 0 ? `<span class="tag bad">${rel(d)}</span>` : d <= p ? `<span class="tag warn">${rel(d)}</span>` : `<span class="tag">${rel(d)}</span>`;
-    const renew = num(r.ponavlja) > 0 && d !== null && d <= p;
+    const god = GODISNJE.includes(r.kategorija);
+    const renew = !god && num(r.ponavlja) > 0 && d !== null && d <= p;
+    const dt = god && validD(r.datum) ? `${parseD(r.datum).getDate()}. ${MJ_GEN[parseD(r.datum).getMonth()]}` : fmtD(r.datum);
     return `<div class="row"><div class="grow" data-act="uredi-r" data-id="${r.id}"><b>${esc(r.naziv)}</b>
-      <small>${fmtD(r.datum)}${r.kategorija ? ', ' + esc(r.kategorija) : ''}</small><div>${tag}</div></div>
+      <small>${dt}${r.kategorija ? ', ' + esc(r.kategorija) : ''}</small><div>${tag}</div></div>
       ${renew ? `<button class="done-btn" data-act="obnovi" data-id="${r.id}">Obnovljeno</button>` : ''}</div>`;
   }).join('') + '</div>';
 }
@@ -857,15 +967,21 @@ ACT['obnovi'] = id => { const prev = {...get('rokovi', id)}; const nd = addMonth
   put('rokovi', {...prev, datum: nd}); toast('Novi rok: ' + fmtD(nd), () => put('rokovi', prev)); };
 function editRok(id){
   const r = id ? get('rokovi', id) : {id: uid(), naziv:'', datum:'', kategorija:'Ostalo', podsjeti:'14', ponavlja:'', napomena:''};
-  sheet(id ? 'Rok' : 'Novi rok', `${field('Naziv', `<input name="naziv" value="${esc(r.naziv)}" placeholder="npr. Registracija auta" required>`)}
+  const s = sheet(id ? 'Rok' : 'Novi rok', `${field('Naziv', `<input name="naziv" value="${esc(r.naziv)}" placeholder="npr. Registracija auta" required>`)}
     ${dateField('Datum', 'datum', r.datum)}
     ${fieldDiv('Kategorija', chips('kategorija', ROK_KAT, r.kategorija || 'Ostalo'))}
     <div class="two">${field('Upozori dana ranije', `<input name="podsjeti" type="number" min="0" inputmode="numeric" value="${esc(r.podsjeti)}">`)}
     ${field('Ponavlja se svakih (mjeseci)', `<input name="ponavlja" type="number" min="0" inputmode="numeric" value="${esc(r.ponavlja)}" placeholder="npr. 12">`)}</div>
     ${field('Napomena', `<input name="napomena" value="${esc(r.napomena)}">`)}`, {
-    save: v => { if (!validD(v.datum)) { alert('Odaberi datum.'); return false; } put('rokovi', {...r, ...v}); },
+    save: v => { if (!validD(v.datum)) { alert('Odaberi datum.'); return false; }
+      if (GODISNJE.includes(v.kategorija)){ v.ponavlja = '12'; let d = v.datum; while (daysFrom(d) < 0) d = addMonths(d, 12); v.datum = d; }
+      put('rokovi', {...r, ...v}); },
     onDel: id ? () => { del('rokovi', id); toast('Obrisano: ' + r.naziv, () => put('rokovi', r)); } : null,
   });
+  // rođendan i godišnjica: svake godine, upozorenje tjedan dana ranije
+  s.f.addEventListener('change', e => { if (e.target.name === 'kategorija' && GODISNJE.includes(e.target.value)){
+    s.f.ponavlja.value = '12'; if (!id || s.f.podsjeti.value === '14') s.f.podsjeti.value = '7';
+    if (!s.f.naziv.value) s.f.naziv.placeholder = e.target.value === 'Rođendan' ? 'npr. Ana' : 'npr. Godišnjica braka'; } });
 }
 
 /* ================= TROŠKOVI ================= */
@@ -964,6 +1080,7 @@ function vTroskovi(){
     if (p.unit){ const u = units(p, per);
       h += `<p class="cmp">Prosječno trošiš ${eur(sumE / u)} ${p.unit}${sumI ? `, a prihod je prosječno ${eur(sumI / u)} ${p.unit}` : ''}.</p>`; }
   }
+  if (per === 'mjesec') h += budzetBlok(p.start.slice(0, 7), true) + planBlok();
   if (osobe.length >= 2 && exp.length){
     const paid = Object.fromEntries(osobe.map(o => [o, 0]));
     exp.forEach(r => { if (r.platio in paid) paid[r.platio] += num(r.iznos); });
@@ -999,8 +1116,9 @@ function editTrosak(id){
     ${dateField('Datum', 'datum', r.datum)}
     ${osobe.length ? fieldDiv('Tko', chips('platio', osobe, r.platio)) : ''}`, {
     save: v => { if (!num(v.iznos)) { alert('Upiši iznos, npr. 12,50'); return false; }
-      put('troskovi', {...r, iznos: num(v.iznos).toFixed(2), kategorija: v.vrsta === 'Prihod' ? v.kat_p : v.kat_t,
-        opis: v.opis, datum: v.datum, platio: v.platio ?? r.platio}); },
+      const novo = {...r, iznos: num(v.iznos).toFixed(2), kategorija: v.vrsta === 'Prihod' ? v.kat_p : v.kat_t,
+        opis: v.opis, datum: v.datum, platio: v.platio ?? r.platio};
+      put('troskovi', novo); const bp = budzetPoruka(novo); if (bp) toast(bp); },
     onDel: id ? () => { del('troskovi', id); toast('Obrisano', () => put('troskovi', r)); } : null,
   });
   const showV = v => s.f.querySelectorAll('[data-k]').forEach(d => d.hidden = d.dataset.k !== v);
@@ -1013,17 +1131,175 @@ function editTrosak(id){
   });
 }
 
+/* ================= BUDŽET I STALNI TROŠKOVI ================= */
+const ym = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+const nextYm = m => { const [y, mo] = m.split('-').map(Number); return ym(new Date(y, mo, 1)); };
+const potrosenoKat = (mj, kat) => zbroj(all('troskovi').filter(r => (r.datum || '').startsWith(mj) && !isPrihod(r) && (!kat || r.kategorija === kat)));
+function budzetPoruka(r){
+  if (isPrihod(r)) return '';
+  const b = num(get('budzet', r.kategorija)?.iznos); if (!b) return '';
+  const p = Math.round(potrosenoKat(r.datum.slice(0, 7), r.kategorija) / b * 100);
+  if (p >= 100) return `${r.kategorija}: budžet je prekoračen (${p} %)`;
+  if (p >= 90) return `${r.kategorija}: potrošeno ${p} % budžeta`;
+  return '';
+}
+function budzetBlok(mj, uredi){
+  const b = all('budzet').filter(x => num(x.iznos) > 0).sort((a, c) => TR_KAT.indexOf(a.id) - TR_KAT.indexOf(c.id));
+  if (!b.length) return '';
+  const ukB = b.reduce((s, x) => s + num(x.iznos), 0), ukP = b.reduce((s, x) => s + potrosenoKat(mj, x.id), 0);
+  return `<h3>Budžet: ${eur(ukP)} od ${eur(ukB)}</h3><div class="list" style="padding:4px 0">` + b.map(x => {
+    const lim = num(x.iznos), sp = potrosenoKat(mj, x.id), pct = sp / lim, ost = lim - sp;
+    return `<div class="bud"><span>${esc(x.id)}</span><i class="${pct >= 1 ? 'over' : pct >= .9 ? 'near' : ''}"><b style="width:${Math.min(100, pct * 100)}%"></b></i>
+      <em class="${ost < 0 ? 'neg' : ''}">${ost >= 0 ? 'još ' + eur(ost) : 'preko ' + eur(-ost)}</em></div>`; }).join('') + '</div>';
+}
+function planBlok(){
+  const st = all('stalni'), mj = st.reduce((s, x) => s + (isPrihod(x) ? 0 : num(x.iznos)), 0);
+  return `<h3>Planiranje</h3><div class="list">
+    <a class="row" href="#stalni"><div class="grow"><b>Stalni troškovi i prihodi</b><small>${st.length ? `${st.length} stavki, troškovi ${eur(mj)} mjesečno` : 'Režije, kredit, pretplate, plaća'}</small></div></a>
+    <a class="row" href="#" data-act="budzet"><div class="grow"><b>Mjesečni budžet</b><small>${all('budzet').length ? 'Uredi limite po kategorijama' : 'Postavi limit, npr. hrana 400 €'}</small></div></a></div>`;
+}
+ACT['budzet'] = () => {
+  sheet('Mjesečni budžet', `<p class="cmp" style="margin:0 4px 12px">Upiši koliko najviše želiš potrošiti mjesečno. Prazno znači bez limita.</p>
+    <div class="two">${TR_KAT.map(k => field(k, `<input name="${esc(k)}" inputmode="decimal" placeholder="—" value="${num(get('budzet', k)?.iznos) ? esc(String(num(get('budzet', k).iznos)).replace('.', ',')) : ''}">`)).join('')}</div>`, {
+    save: v => { TR_KAT.forEach(k => { const n = num(v[k]);
+      if (n > 0){ if (num(get('budzet', k)?.iznos) !== n){ data.c.budzet[k] = {id: k, iznos: n.toFixed(2)}; mark('budzet', k); } }
+      else if (get('budzet', k)){ delete data.c.budzet[k]; mark('budzet', k); } }); saved(); toast('Budžet je spremljen'); },
+  });
+};
+
+function vStalni(){
+  const st = all('stalni').sort((a, b) => num(a.dan) - num(b.dan));
+  let h = staraNote();
+  if (!st.length) return h + empty('Nema stalnih troškova', 'Dodaj režije, kredit, najam, pretplate ili plaću. Svaki mjesec na zadani dan sami se upišu u Novac.');
+  h += '<div class="list">' + st.map(x => { const pr = isPrihod(x);
+    return `<div class="row"><div class="grow" data-act="uredi-st" data-id="${x.id}"><b>${esc(x.naziv)}</b>
+      <small>svakog ${num(x.dan) || 1}. u mjesecu, ${esc(x.kategorija)}${x.platio ? ', ' + esc(x.platio) : ''}</small></div>
+      <span class="money ${pr ? 'plus' : ''}">${pr ? '+' : '−'}${eur(num(x.iznos))}</span></div>`; }).join('') + '</div>';
+  const t = st.filter(x => !isPrihod(x)).reduce((s, x) => s + num(x.iznos), 0), p = st.filter(isPrihod).reduce((s, x) => s + num(x.iznos), 0);
+  h += `<p class="cmp">Mjesečno: troškovi ${eur(t)}${p ? `, prihodi ${eur(p)}, ostaje ${eur(p - t)}` : ''}.</p>`;
+  return h;
+}
+ACT['uredi-st'] = id => editStalni(id);
+function editStalni(id){
+  const r = id ? get('stalni', id) : {id: uid(), naziv:'', iznos:'', kategorija:'Režije', dan:'1', platio: osobe[0] || '', zadnji:''};
+  const v0 = isPrihod(r) ? 'Prihod' : 'Trošak';
+  const s = sheet(id ? 'Stalni unos' : 'Novi stalni unos', `${fieldDiv('Vrsta', chips('vrsta', ['Trošak','Prihod'], v0))}
+    ${field('Naziv', `<input name="naziv" value="${esc(r.naziv)}" placeholder="npr. Struja, Netflix, Plaća" required>`)}
+    <div class="two">${field('Iznos (€)', `<input name="iznos" inputmode="decimal" value="${esc(r.iznos)}" placeholder="0,00" required>`)}
+    ${field('Dan u mjesecu', `<input name="dan" type="number" min="1" max="31" inputmode="numeric" value="${esc(r.dan)}" required>`)}</div>
+    <div data-k="Trošak" ${v0 === 'Prihod' ? 'hidden' : ''}>${fieldDiv('Kategorija', chips('kat_t', TR_KAT, v0 === 'Trošak' ? r.kategorija : 'Režije'))}</div>
+    <div data-k="Prihod" ${v0 === 'Trošak' ? 'hidden' : ''}>${fieldDiv('Kategorija', chips('kat_p', PR_KAT, v0 === 'Prihod' ? r.kategorija : 'Plaća'))}</div>
+    ${osobe.length ? fieldDiv('Tko', chips('platio', osobe, r.platio)) : ''}`, {
+    save: v => { if (!num(v.iznos)) { alert('Upiši iznos, npr. 45,00'); return false; }
+      const dan = Math.min(31, Math.max(1, Math.round(num(v.dan)) || 1));
+      const novo = {...r, naziv: v.naziv, iznos: num(v.iznos).toFixed(2), dan: String(dan), platio: v.platio ?? r.platio,
+        kategorija: v.vrsta === 'Prihod' ? v.kat_p : v.kat_t};
+      if (!id){ // prvi put: od sljedećeg dana u mjesecu koji dolazi
+        const t = parseD(today()); novo.zadnji = dan <= t.getDate() ? ym(t) : ym(new Date(t.getFullYear(), t.getMonth() - 1, 1));
+        const [y, mo] = nextYm(novo.zadnji).split('-').map(Number);
+        toast('Prvi unos: ' + fmtD(iso(new Date(y, mo - 1, Math.min(dan, new Date(y, mo, 0).getDate())))));
+      }
+      put('stalni', novo); },
+    onDel: id ? () => { del('stalni', id); toast('Obrisano: ' + r.naziv + '. Već upisani iznosi ostaju u Novcu.', () => put('stalni', r)); } : null,
+  });
+  s.f.addEventListener('change', e => { if (e.target.name === 'vrsta') s.f.querySelectorAll('[data-k]').forEach(d => d.hidden = d.dataset.k !== e.target.value); });
+}
+
+/* održavanje: stalni troškovi se upisuju, rođendani se sele na sljedeću godinu */
+function odrzavanje(){
+  let n = 0;
+  const t = today(), curYm = t.slice(0, 7);
+  for (const x of all('stalni')){
+    if (!num(x.iznos) || !/^\d{4}-\d{2}$/.test(x.zadnji || '')) continue;
+    let z = x.zadnji;
+    for (let g = 0; g < 24; g++){
+      const m = nextYm(z); if (m > curYm) break;
+      const [y, mo] = m.split('-').map(Number);
+      const datum = m + '-' + String(Math.min(num(x.dan) || 1, new Date(y, mo, 0).getDate())).padStart(2, '0');
+      if (datum > t) break;
+      const id = 'st' + x.id + m.replace('-', '');
+      if (!get('troskovi', id)){ data.c.troskovi[id] = {id, datum, iznos: num(x.iznos).toFixed(2), kategorija: x.kategorija, opis: x.naziv, platio: x.platio || ''}; mark('troskovi', id); n++; }
+      z = m;
+    }
+    if (z !== x.zadnji){ data.c.stalni[x.id] = {...x, zadnji: z}; mark('stalni', x.id); n++; }
+  }
+  for (const r of all('rokovi')){
+    if (!GODISNJE.includes(r.kategorija) || !validD(r.datum) || daysFrom(r.datum) >= 0) continue;
+    let d = r.datum; while (daysFrom(d) < 0) d = addMonths(d, 12);
+    data.c.rokovi[r.id] = {...r, datum: d}; mark('rokovi', r.id); n++;
+  }
+  if (n){ persist(); clearTimeout(timer); timer = setTimeout(push, 1500); render(); }
+}
+
+/* ================= DANAS ================= */
+function vDanas(){
+  const t = today();
+  let h = seg(KUCA_SEG, 'danas') + staraNote();
+  // jelovnik
+  h += `<h3>Jelovnik</h3><div class="list">` + OBROCI.map(o => { const sl = get('jelovnik', t + '_' + o), txt = slotText(sl);
+    const link = sl?.recept && get('recepti', sl.recept);
+    return link ? `<a class="row" href="#recept-${sl.recept}"><small class="lbl">${o}</small><div class="grow"><b>${esc(txt)}</b></div></a>`
+      : `<div class="row"><small class="lbl">${o}</small><div class="grow" data-act="slot" data-id="${t}_${o}"><b class="${txt ? '' : 'ph'}">${txt ? esc(txt) : 'Dodaj'}</b></div></div>`; }).join('') + '</div>';
+  // poslovi na redu
+  const posl = all('poslovi').filter(r => posaoDue(r) <= 0).sort((a, b) => posaoDue(a) - posaoDue(b));
+  if (posl.length) h += `<h3>Poslovi na redu</h3><div class="list">` + posl.map(r => { const d = posaoDue(r);
+    return `<div class="row"><div class="grow" data-act="uredi-p" data-id="${r.id}"><b>${esc(r.naziv)}</b><small>${d < 0 ? 'kasni ' + (-d) + ' ' + danaW(-d) : 'danas'}${r.tko ? ', ' + esc(r.tko) : ''}</small></div>
+      <button class="done-btn" data-act="gotovo" data-id="${r.id}">Gotovo</button></div>`; }).join('') + '</div>';
+  // rokovi i rođendani
+  const rok = all('rokovi').filter(r => { const d = daysFrom(r.datum); return d !== null && d <= num(r.podsjeti || 14); }).sort((a, b) => a.datum.localeCompare(b.datum));
+  if (rok.length) h += `<h3>Rokovi i rođendani</h3><div class="list">` + rok.map(r => { const d = daysFrom(r.datum);
+    return `<div class="row"><div class="grow" data-act="uredi-r" data-id="${r.id}"><b>${esc(r.naziv)}</b><small>${esc(r.kategorija)}</small></div>
+      <span class="tag ${d < 0 ? 'bad' : d <= 3 ? 'warn' : ''}">${rel(d)}</span></div>`; }).join('') + '</div>';
+  // hrana koja ističe
+  const ist = all('smocnica').filter(r => { const d = daysFrom(r.istjece); return d !== null && d <= 3; }).sort((a, b) => a.istjece.localeCompare(b.istjece));
+  if (ist.length) h += `<h3>Potroši prvo</h3><div class="list">` + ist.map(r =>
+    `<div class="row"><div class="grow" data-act="uredi-s" data-id="${r.id}"><b>${esc(r.naziv)}</b><small>${esc(r.mjesto)}</small></div>${expTag(r.istjece)}</div>`).join('') + '</div>';
+  if (!posl.length && !rok.length && !ist.length) h += `<p class="cmp">Danas nema poslova na redu, rokova ni hrane koja ističe.</p>`;
+  // kupovina
+  const act = all('kupovina').filter(r => r.kupljeno !== '1').length;
+  const low_ = all('smocnica').filter(r => malo(r) && !naPopisu(r.naziv));
+  h += `<h3>Kupovina</h3><div class="list"><a class="row" href="#kupovina"><div class="grow"><b>${act ? `Na popisu: ${act} ${act % 10 === 1 && act % 100 !== 11 ? 'stvar' : 'stvari'}` : 'Popis je prazan'}</b></div></a>` +
+    low_.map(r => `<div class="row"><div class="grow" data-act="uredi-s" data-id="${r.id}"><b>${esc(r.naziv)}</b><small>malo zalihe: ${esc(r.kolicina || '0')}, najmanje ${fmtKol(num(r.minimum), '')}</small></div>
+      <button class="done-btn" data-act="na-popis" data-id="${r.id}">Na popis</button></div>`).join('') + '</div>';
+  // novac
+  const mj = t.slice(0, 7), sp = potrosenoKat(mj);
+  const bud = all('budzet').filter(x => num(x.iznos) > 0), ukB = bud.reduce((s, x) => s + num(x.iznos), 0);
+  const upoz = bud.map(x => ({k: x.id, p: potrosenoKat(mj, x.id) / num(x.iznos)})).filter(x => x.p >= .9).sort((a, b) => b.p - a.p);
+  h += `<h3>Novac u ${MJ_LOK[parseD(t).getMonth()]}</h3><div class="list"><a class="row" href="#troskovi"><div class="grow"><b>Potrošeno ${eur(sp)}${ukB ? ' od ' + eur(ukB) : ''}</b>
+    ${ukB ? `<i class="dbar"><b style="width:${Math.min(100, sp / ukB * 100)}%" class="${sp > ukB ? 'over' : sp / ukB >= .9 ? 'near' : ''}"></b></i>` : ''}</div></a>` +
+    upoz.map(x => `<div class="row"><div class="grow"><b>${esc(x.k)}</b><small>${x.p >= 1 ? 'budžet je prekoračen' : 'blizu limita'}</small></div><span class="tag ${x.p >= 1 ? 'bad' : 'warn'}">${Math.round(x.p * 100)} %</span></div>`).join('') + '</div>';
+  return h;
+}
+ACT['na-popis'] = id => { const r = get('smocnica', id); addShopping(r.naziv); toast('Na popisu: ' + r.naziv); };
+
+/* ================= ŠTO MOGU SKUHATI ================= */
+function vKuhaj(){
+  let h = seg(JEL_SEG, 'kuhaj');
+  const rec = all('recepti').filter(r => sastojci(r).length);
+  if (!rec.length) return h + empty('Nema recepata sa sastojcima', 'Dodaj recepte i upiši sastojke, jedan po retku.');
+  if (!all('smocnica').length) return h + empty('Smočnica je prazna', 'Dodaj namirnice u Smočnicu, pa ću ti reći što možeš skuhati.');
+  const ocj = rec.map(r => ({r, fali: sastojci(r).filter(l => !osnovno(l) && !imaUSmocnici(l))})).sort((a, b) => a.fali.length - b.fali.length || a.r.naziv.localeCompare(b.r.naziv, 'hr'));
+  const sve = ocj.filter(x => !x.fali.length), malo_ = ocj.filter(x => x.fali.length && x.fali.length <= 2);
+  const row = x => `<a class="row" href="#recept-${x.r.id}"><div class="grow"><b>${esc(x.r.naziv)}</b><small>${x.fali.length ? 'Nedostaje: ' + x.fali.map(esc).join(', ') : 'Imaš sve sastojke'}</small></div></a>`;
+  if (sve.length) h += `<h3>Imaš sve sastojke</h3><div class="list">${sve.map(row).join('')}</div>`;
+  if (malo_.length) h += `<h3>Nedostaje jedna ili dvije stvari</h3><div class="list">${malo_.map(row).join('')}</div>`;
+  if (!sve.length && !malo_.length) h += empty('Zasad ništa samo iz smočnice', 'Za svaki recept nedostaju bar tri sastojka. Sol, papar, ulje i vodu ne računam.');
+  else h += `<p class="cmp">Sol, papar, ulje i vodu ne računam. Prepoznavanje ide po nazivu, pa namirnice u smočnici nazovi kao u receptima.</p>`;
+  return h;
+}
+
 /* ================= POSTAVKE ================= */
 function vPostavke(){
   return `<div class="f"><span>Link Google skripte (završava s /exec)</span><input id="s-url" type="url" value="${esc(sheetUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
-    <div class="f"><span>Šifra (samo ako si je upisao/la u skriptu)</span><input id="s-taj" value="${esc(tajna)}" autocapitalize="off"></div>
+    <div class="f"><span>Šifra (samo ako si je upisao/la u skriptu)</span><input id="s-taj" value="${esc(tajna)}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
     <div class="f"><span>Ukućani, odvojeni zarezom (za novac i poslove)</span><input id="s-os" value="${esc(osobe.join(', '))}" placeholder="npr. Ana, Marko"></div>
     <button class="btn primary wide" data-act="s-spremi">Spremi</button>
     <div class="note">${!sheetUrl ? 'Aplikacija radi samo na ovom uređaju dok ne upišeš link skripte.' :
       lastErr && lastErr !== 'offline' ? `<span class="err">Zadnja greška: ${esc(lastErr)}</span>` :
       lastOk ? 'Zadnja sinkronizacija: ' + new Date(lastOk).toLocaleTimeString('hr-HR', {hour:'2-digit', minute:'2-digit'}) : 'Povezano s tablicom.'}
       ${isDirty() ? '<br>Ima promjena koje još nisu poslane.' : ''}</div>
-    ${sheetUrl ? '<button class="btn ghost wide" data-act="s-sync">Sinkroniziraj sada</button>' : ''}
+    ${sheetUrl ? `<button class="btn ghost wide" data-act="s-test">Provjeri vezu</button><div class="note" id="diag" hidden style="white-space:pre-wrap"></div>
+      <button class="btn ghost wide" data-act="s-sync">Sinkroniziraj sada</button>` : ''}
     <p class="ver">Dom ${VERZIJA}</p>`;
 }
 ACT['s-spremi'] = () => {
@@ -1046,9 +1322,26 @@ ACT['s-spremi'] = () => {
   toast('Spremljeno'); draw();
   pull().then(() => { if (cur.view === 'postavke') draw(); });
 };
+ACT['s-test'] = async () => {
+  const out = $('#diag'); out.hidden = false; out.textContent = 'Provjeravam…';
+  const u = sheetUrl + (tajna ? (sheetUrl.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(tajna) : '');
+  let msg;
+  try {
+    const res = await fetch(u);
+    const txt = await res.text();
+    let j = null; try { j = JSON.parse(txt); } catch {}
+    if (j && j.ok) msg = '✓ Veza radi: skripta odgovara i šifra je ispravna.\nAko spremanje i dalje ne radi, napravi novu verziju implementacije (✏️ → Nova verzija).';
+    else if (j) msg = 'Skripta odgovara, ali javlja:\n„' + j.error + '”';
+    else msg = 'Link vraća stranicu umjesto podataka (HTTP ' + res.status + '):\n„' + txt.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '”';
+  } catch (e) {
+    msg = 'Spajanje nije uspjelo (' + (e.message || e) + ').\n\nTo se događa kad Google umjesto podataka vrati stranicu s greškom ili prijavom. Provjeri:\n1. U Apps Scriptu pokreni funkciju „provjera” (▶ Pokreni) i pročitaj Zapisnik izvršavanja dolje.\n2. Upravljaj implementacijama: „Izvrši kao: Ja”, „Tko ima pristup: Bilo tko”.\n3. Otvori link u pregledniku na računalu i pogledaj što piše.';
+  }
+  out.textContent = msg;
+};
 ACT['s-sync'] = async () => { await pull(); if (isDirty()) await push(); draw(); };
 
 route();
+odrzavanje();
 pull();
 </script>
 </body>
