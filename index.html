@@ -277,7 +277,7 @@ details .chip{background:var(--cell)}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.6';
+const VERZIJA = 'v.27.11.7';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -379,7 +379,7 @@ async function push(){
       if (out.conflict){ merge(out.data, out.updated); continue; }
       throw new Error(out.error || 'Nepoznata greška');
     }
-  } catch (e) { lastErr = navigator.onLine ? (e.message || String(e)) : 'offline'; }
+  } catch (e) { lastErr = opisGreske(e); }
   busy = false; setStatus();
 }
 
@@ -391,11 +391,20 @@ async function pull(){
     if (!out.ok) throw new Error(out.error || 'Nepoznata greška');
     if (out.updated > data.base) merge(out.data, out.updated);
     lastErr = ''; lastOk = Date.now();
-  } catch (e) { lastErr = navigator.onLine ? (e.message || String(e)) : 'offline'; }
+  } catch (e) { lastErr = opisGreske(e); }
   setStatus();
   if (isDirty() && !timer) push();
 }
 
+function opisGreske(e){
+  const m = String(e && e.message || e);
+  if (!navigator.onLine) return 'offline';
+  if (/šifra/i.test(m)) return 'Šifra se ne podudara. U Postavke upiši točno istu šifru kao u retku TAJNA u skripti (razlikuju se velika i mala slova). Ako si šifru dodao/la u skriptu nakon implementacije, napravi novu verziju skripte.';
+  if (/JSON|Unexpected token|SyntaxError|did not match the expected pattern/i.test(m)) return 'Link ne vraća podatke aplikacije. Provjeri da si kopirao/la „URL web-aplikacije” koji završava s /exec i da si kod spremio/la prije implementacije.';
+  if (/fetch|Load failed|NetworkError|network/i.test(m)) return 'Ne mogu se spojiti na skriptu. U implementaciji mora pisati „Izvrši kao: Ja” i „Tko ima pristup: Bilo tko”.';
+  if (/doGet|doPost|function not found|nije pronađena/i.test(m)) return 'Skripta nema potrebne funkcije. Zalijepi cijeli Code.gs, spremi i napravi novu verziju implementacije.';
+  return m;
+}
 function setStatus(){
   const b = $('#sync'), dot = $('.dot', b), t = $('span', b);
   let cls = '', txt = 'lokalno';
@@ -1019,6 +1028,12 @@ function vPostavke(){
 }
 ACT['s-spremi'] = () => {
   const u = $('#s-url').value.trim(), changed = u !== sheetUrl;
+  if (u && !/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[^/]+\/exec\/?$/.test(u)){
+    alert(/\/dev\/?$/.test(u) ? 'To je testni link (završava s /dev). Treba ti link koji završava s /exec: Implementiraj → Upravljaj implementacijama → URL web-aplikacije.'
+      : /\/edit|home\/projects|spreadsheets/.test(u) ? 'To je link uređivača ili tablice, a ne skripte. Treba ti „URL web-aplikacije”: Implementiraj → Upravljaj implementacijama, kopiraj link koji završava s /exec.'
+      : 'Link nije ispravan. Treba izgledati ovako: https://script.google.com/macros/s/…/exec');
+    return;
+  }
   sheetUrl = u; tajna = $('#s-taj').value.trim();
   osobe = $('#s-os').value.split(',').map(s => s.trim()).filter(Boolean);
   localStorage.setItem(URL_KEY, sheetUrl); localStorage.setItem(TAJNA_KEY, tajna); localStorage.setItem(OSOBE_KEY, osobe.join(','));
@@ -1028,7 +1043,8 @@ ACT['s-spremi'] = () => {
     persist();
   }
   document.activeElement?.blur();
-  toast('Spremljeno'); draw(); pull();
+  toast('Spremljeno'); draw();
+  pull().then(() => { if (cur.view === 'postavke') draw(); });
 };
 ACT['s-sync'] = async () => { await pull(); if (isDirty()) await push(); draw(); };
 
