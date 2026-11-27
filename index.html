@@ -289,7 +289,7 @@ details .chip{background:var(--cell)}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.12';
+const VERZIJA = 'v.27.11.14';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -471,7 +471,7 @@ const typing = () => { const a = document.activeElement; return a && /^(INPUT|TE
 function render(){ if (typing() || $('.ov')){ pendingRender = true; return; } pendingRender = false; draw(); }
 document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !typing() && !$('.ov')) render(); }, 60));
 
-const ui = { filter:'Sve', week:0, q:'', per:'mjesec', off:{dan:0, tjedan:0, mjesec:0, godina:0} };
+const ui = { filter:'Sve', week:0, q:'', osoba:'', per:'mjesec', off:{dan:0, tjedan:0, mjesec:0, godina:0} };
 const VIEWS = {
   kupovina: {title:'Kupovina', nav:'kupovina', draw:vKupovina},
   smocnica: {title:'Smočnica', nav:'smocnica', draw:vSmocnica, fab:()=>editSmocnica()},
@@ -1029,8 +1029,11 @@ function period(per, off){
 }
 function units(p, per){
   const t = today(), cur = t >= p.start && t <= p.end;
-  if (per === 'godina') return cur ? new Date().getMonth() + 1 : 12;
-  return Math.round((parseD(cur ? t : p.end) - parseD(p.start)) / 864e5) + 1;
+  const prvi = all('troskovi').reduce((m, r) => validD(r.datum) && r.datum < m ? r.datum : m, '9999');
+  const od = prvi > p.start ? prvi : p.start, doD = cur ? t : p.end;
+  if (od > doD) return 1;
+  if (per === 'godina') return (Number(doD.slice(5, 7)) - Number(od.slice(5, 7))) + 1;
+  return Math.round((parseD(doD) - parseD(od)) / 864e5) + 1;
 }
 function chartSvg(bk, inc){
   const n = bk.length, W = 360, H = 190, top = 14, bot = 22, left = 4, bw = (W - left) / n;
@@ -1047,13 +1050,18 @@ function chartSvg(bk, inc){
 }
 function vTroskovi(){
   const per = ui.per, p = period(per, ui.off[per]);
-  const items = all('troskovi').filter(r => r.datum >= p.start && r.datum <= p.end).sort((a, b) => b.datum.localeCompare(a.datum));
+  if (ui.osoba && !osobe.includes(ui.osoba)) ui.osoba = '';
+  const zaOsobu = r => !ui.osoba || r.platio === ui.osoba;
+  const uRazd = all('troskovi').filter(r => r.datum >= p.start && r.datum <= p.end);
+  const items = uRazd.filter(zaOsobu).sort((a, b) => b.datum.localeCompare(a.datum));
   const inc = items.filter(isPrihod), exp = items.filter(r => !isPrihod(r));
   const sumI = zbroj(inc), sumE = zbroj(exp);
   let h = `<div class="seg">${Object.entries(PER).map(([k, l]) => `<a href="#troskovi" data-act="per" data-id="${k}" class="${k === per ? 'on' : ''}">${l}</a>`).join('')}</div>
     <div class="week-nav"><button class="icon-btn" data-act="off" data-id="-1" aria-label="Prethodno">‹</button>
     <b>${esc(p.label)}</b><button class="icon-btn" data-act="off" data-id="1" aria-label="Sljedeće">›</button></div>`;
-  if (!items.length) return h + empty('Nema unosa u ovom razdoblju', 'Dodaj trošak ili prihod, npr. plaću, gumbom + dolje desno.');
+  if (osobe.length) h += `<div class="filters" role="group" aria-label="Čiji unosi">${['', ...osobe].map(o =>
+    `<button class="chip ${ui.osoba === o ? 'on' : ''}" data-act="osoba" data-id="${esc(o)}">${o ? esc(o) : 'Svi'}</button>`).join('')}</div>`;
+  if (!items.length) return h + empty(ui.osoba ? `${ui.osoba} nema unosa u ovom razdoblju` : 'Nema unosa u ovom razdoblju', 'Dodaj trošak ili prihod, npr. plaću, gumbom + dolje desno.');
   if (inc.length){
     const ost = sumI - sumE;
     h += `<div class="total"><b class="${ost < 0 ? 'neg' : ''}">${eur(ost)}</b><small>ostatak u razdoblju</small></div>
@@ -1062,7 +1070,7 @@ function vTroskovi(){
   } else h += `<div class="total"><b>${eur(sumE)}</b><small>troškovi u razdoblju</small></div>`;
 
   const pp = period(per, ui.off[per] - 1);
-  const prevE = zbroj(all('troskovi').filter(r => r.datum >= pp.start && r.datum <= pp.end && !isPrihod(r)));
+  const prevE = zbroj(all('troskovi').filter(r => r.datum >= pp.start && r.datum <= pp.end && !isPrihod(r) && zaOsobu(r)));
   if (prevE && sumE){ const d = Math.round((sumE - prevE) / prevE * 100);
     h += `<p class="cmp">Troškovi su ${d === 0 ? 'isti kao' : (d > 0 ? d + ' % veći nego' : -d + ' % manji nego')} ${PRETH[per]} (${eur(prevE)}).</p>`; }
 
@@ -1078,19 +1086,19 @@ function vTroskovi(){
     h += '<h3>Na što trošiš</h3><div class="list" style="padding:6px 0">' + Object.entries(byK).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
       `<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(3, v / max * 100)}%"></i><em>${Math.round(v / sumE * 100)} %</em><em>${eur(v)}</em></div>`).join('') + '</div>';
     if (p.unit){ const u = units(p, per);
-      h += `<p class="cmp">Prosječno trošiš ${eur(sumE / u)} ${p.unit}${sumI ? `, a prihod je prosječno ${eur(sumI / u)} ${p.unit}` : ''}.</p>`; }
+      h += `<p class="cmp">Prosječno trošiš ${eur(sumE / u)} ${p.unit}${sumI && per === 'godina' ? `, a prihod je prosječno ${eur(sumI / u)} ${p.unit}` : ''}.</p>`; }
   }
-  if (per === 'mjesec') h += budzetBlok(p.start.slice(0, 7), true) + planBlok();
-  if (osobe.length >= 2 && exp.length){
-    const paid = Object.fromEntries(osobe.map(o => [o, 0]));
-    exp.forEach(r => { if (r.platio in paid) paid[r.platio] += num(r.iznos); });
-    const sum = Object.values(paid).reduce((a, b) => a + b, 0), share = sum / osobe.length;
-    let txt = osobe.map(o => `${esc(o)} je platio/la ${eur(paid[o])}`).join(', ') + '.';
-    if (osobe.length === 2){ const [a, b] = osobe; const diff = paid[a] - share;
-      txt += Math.abs(diff) < 0.01 ? ' Podijeljeno je napola.' : ` ${esc(diff > 0 ? b : a)} duguje ${esc(diff > 0 ? a : b)} ${eur(Math.abs(diff))}.`; }
-    else txt += ' ' + osobe.map(o => `${esc(o)}: ${paid[o] - share >= 0 ? '+' : ''}${eur(paid[o] - share)}`).join(', ');
-    h += `<div class="note">${txt}</div>`;
+  // grupni prikaz: koliko je tko potrošio i zaradio (bez računanja duga)
+  if (!ui.osoba && osobe.length >= 2){
+    const red = (o, naziv) => { const r = uRazd.filter(x => o === null ? !osobe.includes(x.platio) : x.platio === o);
+      const e = zbroj(r.filter(x => !isPrihod(x))), i = zbroj(r.filter(isPrihod));
+      if (!r.length) return '';
+      return `<div class="row"><div class="grow" ${o !== null ? `data-act="osoba" data-id="${esc(o)}"` : ''}><b>${esc(naziv)}</b>
+        <small>${i ? 'prihodi ' + eur(i) + ', ' : ''}${sumE ? Math.round(e / sumE * 100) + ' % troškova' : ''}</small></div><span class="money">${eur(e)}</span></div>`; };
+    const redovi = osobe.map(o => red(o, o)).join('') + red(null, 'Bez upisane osobe');
+    if (redovi) h += `<h3>Po osobama</h3><div class="list">${redovi}</div>`;
   }
+  if (per === 'mjesec') h += (ui.osoba ? '' : budzetBlok(p.start.slice(0, 7), true)) + planBlok();
   if (per !== 'godina'){
     const byD = {}; items.forEach(r => (byD[r.datum] ||= []).push(r));
     for (const d in byD) h += `<h3>${per === 'dan' ? 'Unosi' : fmtDay(d)}</h3><div class="list">` + byD[d].map(r => { const pr = isPrihod(r);
@@ -1101,6 +1109,7 @@ function vTroskovi(){
   return h;
 }
 ACT['per'] = k => { ui.per = k; draw(); };
+ACT['osoba'] = o => { ui.osoba = o || ''; draw(); };
 ACT['off'] = n => { ui.off[ui.per] += Number(n); draw(); };
 ACT['go'] = v => { const [k, o] = v.split('|'); ui.per = k; ui.off[k] = Number(o); scrollTo(0, 0); draw(); };
 ACT['uredi-t'] = id => editTrosak(id);
