@@ -196,6 +196,83 @@ details .chip{background:var(--cell)}
 .bud em{font-style:normal;font-size:.82rem;color:var(--label2);font-variant-numeric:tabular-nums}
 .bud em.neg{color:var(--red)}
 .dbar{margin-top:8px}
+:root{--acc-2:#8FB89A;--tip:#8A6110}
+@media (prefers-color-scheme:dark){:root{--acc-2:#2E7D62;--tip:#E0B45C}}
+.biz-z{color:var(--acc)}.biz-t{color:var(--tip)}.biz-e{color:var(--label)}
+.money.neg{color:var(--red)}
+.bcards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.bc{background:var(--cell);border-radius:14px;padding:10px 12px;min-width:0}
+.bc.full{grid-column:1/-1}
+.bc>small,.zgrid small{display:block;color:var(--label2);font-size:.76rem;font-weight:600}
+.bc b{display:block;font-family:var(--round);font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bc b.z{color:var(--acc)}.bc b.t{color:var(--tip)}.bc b.e{color:var(--label)}
+.zgrid{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:8px;margin-top:4px}
+.zgrid>div{min-width:0}.zgrid .tot{border-left:.5px solid var(--sep);padding-left:10px}
+.zgrid b{font-size:clamp(13px,3.9vw,1.05rem)}
+.bc.net{background:var(--acc)}.bc.net small,.bc.net b{color:var(--on-acc)}.bc.net b{font-size:1.75rem}
+.bc.net.neg{background:var(--red)}.bc.net.neg small,.bc.net.neg b{color:#fff}
+.bc.ost{background:var(--acc-tint)}
+.bc.ost b{font-size:1.6rem;color:var(--acc)}.bc.ost b.neg{color:var(--red)}
+.bc.ost p{margin:6px 0 0;font-size:.82rem;color:var(--label2)}
+.bc.ost .dbar{margin-top:8px;background:var(--fill)}
+.ost-note{margin:0 0 10px;padding:10px 16px}
+.ost-note span{display:block;font-size:.76rem;color:var(--label2);font-weight:600}
+.ost-note>b{display:block;font-family:var(--round);font-size:1.3rem;color:var(--acc)}
+.ost-note b.neg{color:var(--red)}
+.ost-note small{display:block;font-size:.82rem;color:var(--label2);margin-top:2px}
+.ost-note small b{color:var(--label);font-weight:600}
+.icon-btn:disabled{opacity:.35;cursor:default}
+.donut{display:grid;gap:14px}
+.donut-svg{width:180px;height:180px;justify-self:center}
+.legend2{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem}
+.legend2 li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
+.legend2 i{width:12px;height:12px;border-radius:3px}
+.legend2 b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend2 small{color:var(--label2);font-weight:400;margin-left:6px}
+.legend2.two{grid-template-columns:1fr 1fr;column-gap:12px;margin-top:12px;font-size:.82rem}
+.legend2.two li{grid-template-columns:12px 1fr}
+.legend .ln{height:3px;background:var(--label);vertical-align:3px}
+.hscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hscroll svg{display:block;min-width:100%}
+
+/* Bočni izbornik */
+.side{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(84vw,300px);background:var(--sheet);padding:calc(env(safe-area-inset-top) + 12px) 10px calc(env(safe-area-inset-bottom) + 14px);
+  overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;transform:translateX(-105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility .28s;box-shadow:var(--glass-sh)}
+body.side-open .side{transform:none;visibility:visible}
+.side-ov{position:fixed;inset:0;z-index:39;background:rgba(0,0,0,.32);animation:fade .2s}
+.side-head{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 10px 6px}
+.side-head b{font-size:1.75rem;font-weight:700}
+.side-col{width:40px;height:40px;border-radius:20px;border:0;background:var(--fill);color:var(--label);display:grid;place-items:center;padding:0}
+.side-col svg{width:20px;height:20px}
+.side h4{margin:14px 12px 4px;font-size:.76rem;color:var(--label2);font-weight:600}
+.side-it{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border-radius:12px;color:var(--label);text-decoration:none;font-size:1rem;border:0;background:none;width:100%;text-align:left}
+.side-it:active{background:var(--fill)}
+.side-it.on{background:var(--acc-tint);color:var(--acc);font-weight:600}
+.side-it svg{width:24px;height:24px;flex:none;color:var(--acc)}
+.side-it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-it span small{color:var(--label2);font-weight:400;font-size:.82rem;margin-left:6px}
+.side-it .sb{flex:none;background:var(--badge);color:#fff;font-size:12px;font-weight:600;font-style:normal;border-radius:99px;padding:0 6px;line-height:20px;min-width:20px;text-align:center}
+.side-it .sb[hidden]{display:none}
+.side-it .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ring);position:relative}
+.side-it .ck.on{background:var(--acc);border-color:var(--acc)}
+.side-it .ck.on::after{content:"";position:absolute;left:7.5px;top:3.5px;width:5px;height:11px;border:solid var(--on-acc);border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.side-hint{font-size:.82rem;color:var(--label2);margin:4px 12px 0}
+.side-foot{margin-top:auto;padding-top:14px;border-top:.5px solid var(--sep)}
+@media (min-width:900px){
+  body{--sw:264px;padding-left:var(--sw)} body.side-mini{--sw:76px}
+  .side{transform:none;visibility:visible;width:var(--sw);box-shadow:none;border-right:.5px solid var(--sep);z-index:12;transition:width .2s}
+  .side-ov{display:none}
+  #menuBtn{display:none}
+  .navbar,.dock{left:var(--sw)}
+  .dock nav{display:none}
+  .dock{justify-content:flex-end}
+  body.side-mini .side-it{justify-content:center;padding:0}
+  body.side-mini .side-it span,body.side-mini .side h4,body.side-mini .side-head b,body.side-mini .side-hint,body.side-mini .side-it .ck{display:none}
+  body.side-mini .side-head{justify-content:center}
+  body.side-mini .side-it .sb{position:absolute;transform:translate(12px,-12px);font-size:10px;line-height:16px;min-width:16px;padding:0 4px}
+  body.side-mini .side-it{position:relative}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
 .rec .tags{display:flex;gap:6px;flex-wrap:wrap}
 
 /* ---------- Novac ---------- */
@@ -268,6 +345,7 @@ details .chip{background:var(--cell)}
 </head>
 <body>
 <div class="navbar" id="navbar">
+  <button class="gbtn glass" id="menuBtn" type="button" aria-label="Izbornik" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button>
   <div class="nb-l" id="nbl"></div>
   <div class="nb-title" id="nbt" aria-hidden="true">Dom</div>
   <div class="nb-r">
@@ -277,19 +355,15 @@ details .chip{background:var(--cell)}
 </div>
 <header class="lt"><small id="sub"></small><h1 id="title">Dom</h1></header>
 <main id="main"></main>
+<div class="side-ov" id="sideOv" hidden></div>
+<aside class="side" id="side" aria-label="Izbornik"></aside>
 <div class="dock">
-<nav class="glass" aria-label="Glavni dijelovi">
-  <a href="#danas" data-n="danas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v1.5H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 10.5h20V19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.7 2.7a1 1 0 0 0-1.4.1l-3.2 3.7-1.6-1.6a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.5-.1l3.8-4.5a1 1 0 0 0-.1-1.4z"/></svg>Danas<span class="badge" hidden></span></a>
-  <a href="#kupovina" data-n="kupovina"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.6 3.2h2.1c.6 0 1.1.4 1.2 1l.3 1.6h14.4c.8 0 1.3.7 1.1 1.5l-1.6 6.4c-.2.7-.8 1.2-1.5 1.2H8.3l.3 1.5h10a1 1 0 1 1 0 2H7.8c-.6 0-1.1-.4-1.2-1L4 5.2H2.6a1 1 0 1 1 0-2z"/><circle cx="9" cy="20.6" r="1.6"/><circle cx="17.4" cy="20.6" r="1.6"/></svg>Kupovina<span class="badge" hidden></span></a>
-  <a href="#smocnica" data-n="smocnica"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a3 3 0 0 1 3 3v4H4V5a3 3 0 0 1 3-3zm1.5 3.2a1 1 0 0 0-1 1v.6a1 1 0 0 0 2 0v-.6a1 1 0 0 0-1-1zM4 10.6h16V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zm4.5 2.6a1 1 0 0 0-1 1v2.6a1 1 0 0 0 2 0v-2.6a1 1 0 0 0-1-1z"/></svg>Smočnica<span class="badge" hidden></span></a>
-  <a href="#jelovnik" data-n="jelovnik"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 2.2a.9.9 0 0 1 .9.9v5.1h.9V3.1a.9.9 0 0 1 1.8 0v5.1H9.7V3.1a.9.9 0 0 1 1.8 0v5.7a3.3 3.3 0 0 1-2.4 3.2v9a1.2 1.2 0 0 1-2.4 0v-9a3.3 3.3 0 0 1-2.4-3.2V3.1a.9.9 0 0 1 .9-.9zM17.6 2.2c.7 0 1.2.5 1.2 1.2V21a1.2 1.2 0 0 1-2.4 0v-6.4h-1.6a.9.9 0 0 1-.9-1c.2-5.8 1.4-11.4 3.7-11.4z"/></svg>Jelovnik<span class="badge" hidden></span></a>
-  <a href="#troskovi" data-n="troskovi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14a3 3 0 0 1 3 3v1.2H2V7a3 3 0 0 1 3-3zM2 10.4h20V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.5 4.2a1 1 0 1 0 0 2h2.5a1 1 0 1 0 0-2z"/></svg>Novac<span class="badge" hidden></span></a>
-</nav>
+<nav class="glass" aria-label="Glavni dijelovi" id="tabbar"></nav>
 <button class="fab glass" id="fab" type="button" aria-label="Dodaj" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.14';
+const VERZIJA = 'v.27.11.16';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -305,6 +379,11 @@ function addMonths(s, n){ const d = parseD(s), day = d.getDate(); d.setDate(1); 
   d.setDate(Math.min(day, new Date(d.getFullYear(), d.getMonth()+1, 0).getDate())); return iso(d); }
 const fmtD = s => { if (!validD(s)) return ''; const d = parseD(s); return d.getDate() + '. ' + (d.getMonth()+1) + '. ' + d.getFullYear() + '.'; };
 const eur = n => new Intl.NumberFormat('hr-HR', {style:'currency', currency:'EUR'}).format(n || 0);
+function parseEur(s){
+  let t = String(s ?? '').trim().replace(/[\s€]/g, '');
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); else t = t.replace(/\.(?=\d{3}(\D|$))/g, '');
+  const n = Number(t); return isFinite(n) ? Math.round(n * 100) / 100 : 0;
+}
 const num = s => Number(String(s ?? '').replace(/\s/g,'').replace(',', '.')) || 0;
 const danaW = n => (n % 10 === 1 && n % 100 !== 11) ? 'dan' : 'dana';
 function rel(n){ if (n === 0) return 'danas'; if (n === 1) return 'sutra'; if (n === -1) return 'jučer';
@@ -338,6 +417,7 @@ const COLS = {
   troskovi: ['id','datum','iznos','kategorija','opis','platio'],
   stalni:   ['id','naziv','iznos','kategorija','dan','platio','zadnji'],
   budzet:   ['id','iznos'],
+  posao:    ['id','datum','vrsta','iznos','opis','kategorija','placanje'],
 };
 // nazivi listova i stupaca u Google tablici (skripta ih prima od aplikacije)
 const SHEME = {
@@ -350,8 +430,9 @@ const SHEME = {
   troskovi: ['Troškovi', ['Id','Datum','Iznos','Kategorija','Opis','Platio']],
   stalni:   ['Stalni troškovi', ['Id','Naziv','Iznos','Kategorija','Dan u mjesecu','Tko','Zadnji mjesec']],
   budzet:   ['Budžet', ['Kategorija','Mjesečni iznos']],
+  posao:    ['Posao', ['Id','Datum','Vrsta','Iznos (€)','Opis','Kategorija','Plaćanje']],
 };
-const NOVO = ['stalni','budzet'];   // traže novu skriptu (Code.gs)
+const NOVO = ['stalni','budzet','posao'];   // traže novu skriptu (Code.gs)
 const COLL = Object.keys(COLS);
 
 let data = null;
@@ -471,18 +552,19 @@ const typing = () => { const a = document.activeElement; return a && /^(INPUT|TE
 function render(){ if (typing() || $('.ov')){ pendingRender = true; return; } pendingRender = false; draw(); }
 document.addEventListener('focusout', () => setTimeout(() => { if (pendingRender && !typing() && !$('.ov')) render(); }, 60));
 
-const ui = { filter:'Sve', week:0, q:'', osoba:'', per:'mjesec', off:{dan:0, tjedan:0, mjesec:0, godina:0} };
+const ui = { sideEdit:false, biz:{view:'unos', per:'mjesec', y:new Date().getFullYear(), m:new Date().getMonth()}, filter:'Sve', week:0, q:'', osoba:'', per:'mjesec', off:{dan:0, tjedan:0, mjesec:0, godina:0} };
 const VIEWS = {
   kupovina: {title:'Kupovina', nav:'kupovina', draw:vKupovina},
   smocnica: {title:'Smočnica', nav:'smocnica', draw:vSmocnica, fab:()=>editSmocnica()},
   jelovnik: {title:'Jelovnik', nav:'jelovnik', draw:vJelovnik},
   recepti:  {title:'Recepti', nav:'jelovnik', draw:vRecepti, fab:()=>editRecept()},
-  recept:   {title: id => get('recepti', id)?.naziv || 'Recept', nav:'jelovnik', draw:vRecept, back:['recepti','Recepti']},
+  recept:   {title: id => get('recepti', id)?.naziv || 'Recept', nav:'jelovnik', mod:'recepti', draw:vRecept, back:['recepti','Recepti']},
   danas:    {title:'Danas', nav:'danas', draw:vDanas},
   poslovi:  {title:'Kućni poslovi', nav:'danas', draw:vPoslovi, fab:()=>editPosao()},
   rokovi:   {title:'Rokovi', nav:'danas', draw:vRokovi, fab:()=>editRok()},
   kuhaj:    {title:'Što mogu skuhati', nav:'jelovnik', draw:vKuhaj},
   troskovi: {title:'Novac', nav:'troskovi', draw:vTroskovi, fab:()=>editTrosak()},
+  posao:    {title:'Posao', nav:'posao', draw:vPosao, fab:()=>editBiz()},
   stalni:   {title:'Stalni troškovi', nav:'troskovi', draw:vStalni, fab:()=>editStalni(), back:['troskovi','Novac']},
   postavke: {title:'Postavke', nav:'', draw:vPostavke, back:['','Natrag']},
 };
@@ -491,7 +573,7 @@ function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const i = h.indexOf('-'); const v = i < 0 ? h : h.slice(0, i); const arg = i < 0 ? null : h.slice(i + 1);
   cur = VIEWS[v] ? {view:v, arg} : {view:'danas', arg:null};
-  scrollTo(0, 0); draw(); onScroll();
+  closeSide(); scrollTo(0, 0); draw(); onScroll();
 }
 addEventListener('hashchange', route);
 
@@ -501,9 +583,13 @@ function draw(){
   $('#title').textContent = title; $('#nbt').textContent = title; document.title = title + ' · Dom';
   const t = parseD(today());
   $('#sub').textContent = V.back ? '' : `${cap(DAN_DUG[t.getDay()])}, ${t.getDate()}. ${MJ_GEN[t.getMonth()]}`;
+  $('#menuBtn').hidden = !!V.back && !sirok();
   $('#nbl').innerHTML = V.back ? `<a class="gbtn glass back" href="#${V.back[0]}" data-back="${V.back[0] ? '' : 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>${esc(V.back[1])}</a>` : '';
-  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.n === V.nav));
+  const onTab = aktivni(tabs);
+  document.querySelectorAll('#tabbar a').forEach(a => { a.classList.toggle('on', a.dataset.n === onTab); a.toggleAttribute('aria-current', a.dataset.n === onTab); });
+  renderSide();
   $('#main').innerHTML = V.draw(cur.arg);
+  document.querySelectorAll('.hscroll').forEach(el => el.scrollLeft = el.scrollWidth);
   $('#fab').hidden = !V.fab;
   badges(); setStatus();
 }
@@ -513,14 +599,83 @@ const onScroll = () => $('#navbar').classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, {passive: true});
 
 function badges(){
-  const set = (n, v) => { const b = $(`nav a[data-n="${n}"] .badge`); b.hidden = !v; b.textContent = v; };
-  set('smocnica', all('smocnica').filter(r => { const d = daysFrom(r.istjece); return d !== null && d <= 3; }).length);
-  set('danas', all('poslovi').filter(r => posaoDue(r) <= 0).length +
-              all('rokovi').filter(r => { const d = daysFrom(r.datum); return d !== null && d <= num(r.podsjeti || 14); }).length);
+  const p = all('poslovi').filter(r => posaoDue(r) <= 0).length;
+  const r = all('rokovi').filter(x => { const d = daysFrom(x.datum); return d !== null && d <= num(x.podsjeti || 14); }).length;
+  const b = {danas: p + r, poslovi: p, rokovi: r, smocnica: all('smocnica').filter(x => { const d = daysFrom(x.istjece); return d !== null && d <= 3; }).length};
+  document.querySelectorAll('#tabbar a').forEach(a => { const el = $('.badge', a), v = b[a.dataset.n] || 0; el.hidden = !v; el.textContent = v; });
+  document.querySelectorAll('#side a[data-m]').forEach(a => { const el = $('.sb', a), v = b[a.dataset.m] || 0; el.hidden = !v; el.textContent = v; });
 }
+
+/* ---------- bočni izbornik i donja traka ---------- */
+const IC = {"danas": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v1.5H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 10.5h20V19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.7 2.7a1 1 0 0 0-1.4.1l-3.2 3.7-1.6-1.6a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.5-.1l3.8-4.5a1 1 0 0 0-.1-1.4z\"/></svg>", "kupovina": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.6 3.2h2.1c.6 0 1.1.4 1.2 1l.3 1.6h14.4c.8 0 1.3.7 1.1 1.5l-1.6 6.4c-.2.7-.8 1.2-1.5 1.2H8.3l.3 1.5h10a1 1 0 1 1 0 2H7.8c-.6 0-1.1-.4-1.2-1L4 5.2H2.6a1 1 0 1 1 0-2z\"/><circle cx=\"9\" cy=\"20.6\" r=\"1.6\"/><circle cx=\"17.4\" cy=\"20.6\" r=\"1.6\"/></svg>", "smocnica": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 2h10a3 3 0 0 1 3 3v4H4V5a3 3 0 0 1 3-3zm1.5 3.2a1 1 0 0 0-1 1v.6a1 1 0 0 0 2 0v-.6a1 1 0 0 0-1-1zM4 10.6h16V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zm4.5 2.6a1 1 0 0 0-1 1v2.6a1 1 0 0 0 2 0v-2.6a1 1 0 0 0-1-1z\"/></svg>", "jelovnik": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5.2 2.2a.9.9 0 0 1 .9.9v5.1h.9V3.1a.9.9 0 0 1 1.8 0v5.1H9.7V3.1a.9.9 0 0 1 1.8 0v5.7a3.3 3.3 0 0 1-2.4 3.2v9a1.2 1.2 0 0 1-2.4 0v-9a3.3 3.3 0 0 1-2.4-3.2V3.1a.9.9 0 0 1 .9-.9zM17.6 2.2c.7 0 1.2.5 1.2 1.2V21a1.2 1.2 0 0 1-2.4 0v-6.4h-1.6a.9.9 0 0 1-.9-1c.2-5.8 1.4-11.4 3.7-11.4z\"/></svg>", "troskovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 4h14a3 3 0 0 1 3 3v1.2H2V7a3 3 0 0 1 3-3zM2 10.4h20V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.5 4.2a1 1 0 1 0 0 2h2.5a1 1 0 1 0 0-2z\"/></svg>", "recepti": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 2h11a2 2 0 0 1 2 2v14a1 1 0 0 1-1 1H6.5a1.5 1.5 0 0 0 0 3H18a1 1 0 1 1 0 2H6.5A3.5 3.5 0 0 1 3 20.5V5a3 3 0 0 1 3-3zm3 5h6v2H9z\"/></svg>", "poslovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm10.7 5.3a1 1 0 0 0-1.4 0L11 12.6l-1.8-1.8a1 1 0 0 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l5-5a1 1 0 0 0 0-1.4z\"/></svg>", "rokovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5a1 1 0 1 0-2 0v5c0 .3.1.5.3.7l3 3a1 1 0 0 0 1.4-1.4L13 11.6z\"/></svg>", "posao": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M9 3h6a2 2 0 0 1 2 2v1h2a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2V5a2 2 0 0 1 2-2zm0 2v1h6V5z\"/></svg>", "postavke": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "uredi": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>"};
+const MODULI = [
+  {id:'danas', label:'Danas', grupa:'Kuća'}, {id:'kupovina', label:'Kupovina', grupa:'Kuća'},
+  {id:'smocnica', label:'Smočnica', grupa:'Kuća'}, {id:'jelovnik', label:'Jelovnik', grupa:'Kuća'},
+  {id:'recepti', label:'Recepti', grupa:'Kuća'}, {id:'poslovi', label:'Poslovi', grupa:'Kuća'},
+  {id:'rokovi', label:'Rokovi', grupa:'Kuća'},
+  {id:'troskovi', label:'Novac', opis:'kućanstvo', grupa:'Financije'}, {id:'posao', label:'Posao', grupa:'Financije'},
+];
+const TABS_DEF = ['danas','kupovina','smocnica','jelovnik','troskovi'];
+let tabs = (() => { try { const t = JSON.parse(localStorage.getItem('dom-tabs')); if (Array.isArray(t) && t.length) return t.filter(x => MODULI.some(m => m.id === x)).slice(0, 5); } catch {} return TABS_DEF.slice(); })();
+const sirok = () => matchMedia('(min-width: 900px)').matches;
+const aktivni = lista => { const V = VIEWS[cur.view]; return [cur.view, V.mod, V.nav].find(x => x && lista.includes(x)) || ''; };
+const modLabel = id => MODULI.find(m => m.id === id)?.label || id;
+
+function renderNav(){
+  $('#tabbar').innerHTML = tabs.map(id => `<a href="#${id}" data-n="${id}">${IC[id]}${esc(modLabel(id))}<span class="badge" hidden></span></a>`).join('');
+}
+function renderSide(){
+  const on = aktivni(MODULI.map(m => m.id)), ed = ui.sideEdit;
+  let h = `<div class="side-head"><b>Dom</b>${sirok() ? `<button class="side-col" data-act="side-mini" aria-label="${document.body.classList.contains('side-mini') ? 'Proširi izbornik' : 'Suzi izbornik'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg></button>` : ''}</div>`;
+  if (ed) h += `<p class="side-hint">Odaberi do 5 dijelova za donju traku (${tabs.length}/5).</p>`;
+  let g = '';
+  for (const m of MODULI){
+    if (m.grupa !== g){ g = m.grupa; h += `<h4>${esc(g)}</h4>`; }
+    const inner = `${IC[m.id]}<span>${esc(m.label)}${m.opis ? `<small>${esc(m.opis)}</small>` : ''}</span>`;
+    h += ed ? `<button class="side-it" data-act="side-tab" data-id="${m.id}" aria-pressed="${tabs.includes(m.id)}">${inner}<i class="ck ${tabs.includes(m.id) ? 'on' : ''}"></i></button>`
+            : `<a class="side-it ${m.id === on ? 'on' : ''}" href="#${m.id}" data-m="${m.id}" title="${esc(m.label)}">${inner}<i class="sb" hidden></i></a>`;
+  }
+  h += `<div class="side-foot"><a class="side-it ${cur.view === 'postavke' ? 'on' : ''}" href="#postavke" title="Postavke">${IC.postavke}<span>Postavke</span></a>
+    <button class="side-it" data-act="side-edit" title="Uredi donju traku">${IC.uredi}<span>${ed ? 'Gotovo' : 'Uredi donju traku'}</span></button></div>`;
+  $('#side').innerHTML = h;
+}
+function openSide(){
+  if (sirok()){ toggleMini(); return; }
+  document.body.classList.add('side-open'); $('#sideOv').hidden = false; $('#menuBtn').setAttribute('aria-expanded', 'true');
+  setTimeout(() => $('#side .side-it')?.focus(), 60);
+}
+function closeSide(){
+  if (!document.body.classList.contains('side-open')) return;
+  document.body.classList.remove('side-open'); $('#sideOv').hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false');
+  if (ui.sideEdit){ ui.sideEdit = false; renderSide(); }
+}
+function toggleMini(){
+  document.body.classList.toggle('side-mini');
+  localStorage.setItem('dom-side-mini', document.body.classList.contains('side-mini') ? '1' : '');
+  renderSide();
+}
+if (localStorage.getItem('dom-side-mini')) document.body.classList.add('side-mini');
+$('#menuBtn').onclick = openSide;
+$('#sideOv').onclick = closeSide;
+$('#side').addEventListener('click', e => { if (e.target.closest('a.side-it') && !sirok()) setTimeout(closeSide, 10); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('side-open')){ closeSide(); $('#menuBtn').focus(); } });
+(() => { let x0 = null; const sd = $('#side');
+  sd.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+  sd.addEventListener('touchmove', e => { if (x0 !== null && e.touches[0].clientX - x0 < -60){ x0 = null; closeSide(); } }, {passive: true});
+})();
+addEventListener('resize', () => { if (sirok()) closeSide(); renderSide(); });
 
 /* klikovi: data-act */
 const ACT = {};
+ACT['side-mini'] = () => toggleMini();
+ACT['side-edit'] = () => { ui.sideEdit = !ui.sideEdit; renderSide(); };
+ACT['side-tab'] = id => {
+  if (tabs.includes(id)){ if (tabs.length <= 2) return toast('U donjoj traci moraju biti barem 2 dijela'); tabs = tabs.filter(x => x !== id); }
+  else { if (tabs.length >= 5) return toast('U donjoj traci može biti najviše 5 dijelova'); tabs.push(id); }
+  tabs = MODULI.map(m => m.id).filter(x => tabs.includes(x));
+  localStorage.setItem('dom-tabs', JSON.stringify(tabs));
+  renderNav(); renderSide(); draw();
+};
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   e.preventDefault(); ACT[el.dataset.act]?.(el.dataset.id, el);
@@ -571,7 +726,7 @@ function openPicker(btn){
   $('[data-b=danas]', ov).onclick = () => setDate(new Date(), true);
   $('[data-b=ok]', ov).onclick = () => {
     const s = sel(), v = iso(new Date(s.y, s.m, Math.min(s.d, new Date(s.y, s.m + 1, 0).getDate())));
-    inp.value = v; btn.textContent = cap(fmtL(v)); btn.classList.remove('ph'); close();
+    inp.value = v; btn.textContent = cap(fmtL(v)); btn.classList.remove('ph'); close(); inp.dispatchEvent(new Event('change', {bubbles: true}));
   };
   $('[data-b=clear]', ov)?.addEventListener('click', () => { inp.value = ''; btn.textContent = btn.dataset.ph; btn.classList.add('ph'); close(); });
 }
@@ -704,8 +859,8 @@ function zavrsiKupovinu(){
     ${fieldDiv('Kategorija', chips('kategorija', TR_KAT, 'Hrana'))}
     ${osobe.length ? fieldDiv('Platio/la', chips('platio', osobe, osobe[0])) : ''}`, {
     saveLabel: 'Spremi trošak',
-    save: v => { if (!num(v.iznos)) { alert('Upiši iznos, npr. 34,50'); return false; }
-      const r = {id: uid(), datum: today(), iznos: num(v.iznos).toFixed(2), kategorija: v.kategorija || 'Hrana', opis: v.opis || 'Kupovina', platio: v.platio || ''};
+    save: v => { if (!parseEur(v.iznos)) { alert('Upiši iznos, npr. 34,50'); return false; }
+      const r = {id: uid(), datum: today(), iznos: parseEur(v.iznos).toFixed(2), kategorija: v.kategorija || 'Hrana', opis: v.opis || 'Kupovina', platio: v.platio || ''};
       put('troskovi', r); toast(budzetPoruka(r) || 'Spremljeno u Novac: ' + eur(num(r.iznos))); },
   });
 }
@@ -1124,8 +1279,8 @@ function editTrosak(id){
     <div data-k="Prihod" ${v0 === 'Trošak' ? 'hidden' : ''}>${fieldDiv('Kategorija', chips('kat_p', PR_KAT, v0 === 'Prihod' ? r.kategorija : 'Plaća'))}</div>
     ${dateField('Datum', 'datum', r.datum)}
     ${osobe.length ? fieldDiv('Tko', chips('platio', osobe, r.platio)) : ''}`, {
-    save: v => { if (!num(v.iznos)) { alert('Upiši iznos, npr. 12,50'); return false; }
-      const novo = {...r, iznos: num(v.iznos).toFixed(2), kategorija: v.vrsta === 'Prihod' ? v.kat_p : v.kat_t,
+    save: v => { if (!parseEur(v.iznos)) { alert('Upiši iznos, npr. 12,50'); return false; }
+      const novo = {...r, iznos: parseEur(v.iznos).toFixed(2), kategorija: v.vrsta === 'Prihod' ? v.kat_p : v.kat_t,
         opis: v.opis, datum: v.datum, platio: v.platio ?? r.platio};
       put('troskovi', novo); const bp = budzetPoruka(novo); if (bp) toast(bp); },
     onDel: id ? () => { del('troskovi', id); toast('Obrisano', () => put('troskovi', r)); } : null,
@@ -1170,7 +1325,7 @@ function planBlok(){
 ACT['budzet'] = () => {
   sheet('Mjesečni budžet', `<p class="cmp" style="margin:0 4px 12px">Upiši koliko najviše želiš potrošiti mjesečno. Prazno znači bez limita.</p>
     <div class="two">${TR_KAT.map(k => field(k, `<input name="${esc(k)}" inputmode="decimal" placeholder="—" value="${num(get('budzet', k)?.iznos) ? esc(String(num(get('budzet', k).iznos)).replace('.', ',')) : ''}">`)).join('')}</div>`, {
-    save: v => { TR_KAT.forEach(k => { const n = num(v[k]);
+    save: v => { TR_KAT.forEach(k => { const n = parseEur(v[k]);
       if (n > 0){ if (num(get('budzet', k)?.iznos) !== n){ data.c.budzet[k] = {id: k, iznos: n.toFixed(2)}; mark('budzet', k); } }
       else if (get('budzet', k)){ delete data.c.budzet[k]; mark('budzet', k); } }); saved(); toast('Budžet je spremljen'); },
   });
@@ -1199,9 +1354,9 @@ function editStalni(id){
     <div data-k="Trošak" ${v0 === 'Prihod' ? 'hidden' : ''}>${fieldDiv('Kategorija', chips('kat_t', TR_KAT, v0 === 'Trošak' ? r.kategorija : 'Režije'))}</div>
     <div data-k="Prihod" ${v0 === 'Trošak' ? 'hidden' : ''}>${fieldDiv('Kategorija', chips('kat_p', PR_KAT, v0 === 'Prihod' ? r.kategorija : 'Plaća'))}</div>
     ${osobe.length ? fieldDiv('Tko', chips('platio', osobe, r.platio)) : ''}`, {
-    save: v => { if (!num(v.iznos)) { alert('Upiši iznos, npr. 45,00'); return false; }
+    save: v => { if (!parseEur(v.iznos)) { alert('Upiši iznos, npr. 45,00'); return false; }
       const dan = Math.min(31, Math.max(1, Math.round(num(v.dan)) || 1));
-      const novo = {...r, naziv: v.naziv, iznos: num(v.iznos).toFixed(2), dan: String(dan), platio: v.platio ?? r.platio,
+      const novo = {...r, naziv: v.naziv, iznos: parseEur(v.iznos).toFixed(2), dan: String(dan), platio: v.platio ?? r.platio,
         kategorija: v.vrsta === 'Prihod' ? v.kat_p : v.kat_t};
       if (!id){ // prvi put: od sljedećeg dana u mjesecu koji dolazi
         const t = parseD(today()); novo.zadnji = dan <= t.getDate() ? ym(t) : ym(new Date(t.getFullYear(), t.getMonth() - 1, 1));
@@ -1238,6 +1393,173 @@ function odrzavanje(){
     data.c.rokovi[r.id] = {...r, datum: d}; mark('rokovi', r.id); n++;
   }
   if (n){ persist(); clearTimeout(timer); timer = setTimeout(push, 1500); render(); }
+}
+
+/* ================= POSAO (poslovne financije, odvojeno od kućanstva) ================= */
+const BIZ_VRSTE = ['Zarada','Napojnica','Trošak'];
+const BIZ_KAT = ['Roba i materijal','Najam','Režije (struja, voda, internet)','Plaće','Porezi i doprinosi','Oprema i alat','Održavanje i čišćenje','Marketing','Knjigovodstvo i bankarske naknade','Ostalo'];
+const BIZ_HINT = {'Roba i materijal':'npr. dobavljač, materijal', 'Najam':'npr. najam za prosinac', 'Režije (struja, voda, internet)':'npr. račun za struju',
+  'Plaće':'npr. plaća za studeni', 'Porezi i doprinosi':'npr. paušalni porez', 'Oprema i alat':'npr. novi alat', 'Održavanje i čišćenje':'npr. sredstva za čišćenje',
+  'Marketing':'npr. Instagram oglas', 'Knjigovodstvo i bankarske naknade':'npr. knjigovođa', 'Ostalo':'opis troška'};
+const BIZ_BOJE = {'Roba i materijal':'#B5652B', 'Najam':'#D9922E', 'Režije (struja, voda, internet)':'#D4B23A', 'Plaće':'#7A8B4E', 'Porezi i doprinosi':'#3F8A7A',
+  'Oprema i alat':'#5470A8', 'Održavanje i čišćenje':'#8C7A6B', 'Marketing':'#9B4F8E', 'Knjigovodstvo i bankarske naknade':'#C24D5F', 'Ostalo':'#77777C'};
+const MJ_KR = ['Sij','Velj','Ožu','Tra','Svi','Lip','Srp','Kol','Ruj','Lis','Stu','Pro'];
+const kEur = v => Math.abs(v) >= 1000 ? (Math.round(v / 100) / 10).toLocaleString('hr-HR') + 'k' : Math.round(v).toLocaleString('hr-HR');
+const niceStep = max => { const p = Math.pow(10, Math.floor(Math.log10(max))), r = max / p; return p * (r > 5 ? 2 : r > 2 ? 1 : .5); };
+
+// Preostalo od prošlog mjeseca: zarada na račun iz prošlog mjeseca minus troškovi ovog mjeseca (samo tekući mjesec, bez prijenosa)
+function bizPreostalo(bezId){
+  const t = parseD(today()), ovaj = ym(t), prosli = ym(new Date(t.getFullYear(), t.getMonth() - 1, 1));
+  const racun = all('posao').filter(r => r.vrsta === 'Zarada' && r.placanje === 'Račun' && (r.datum || '').startsWith(prosli)).reduce((s, r) => s + num(r.iznos), 0);
+  const tro = all('posao').filter(r => r.vrsta === 'Trošak' && r.id !== bezId && (r.datum || '').startsWith(ovaj)).reduce((s, r) => s + num(r.iznos), 0);
+  return {racun, tro, ostalo: racun - tro, ovaj, prosliNaziv: MJ_LOK[(t.getMonth() + 11) % 12], ovajNaziv: MJ_LOK[t.getMonth()]};
+}
+function preostaloKartica(){
+  const p = bizPreostalo(), neg = p.ostalo < 0, pct = p.racun ? Math.min(100, p.tro / p.racun * 100) : (p.tro ? 100 : 0);
+  return `<div class="bc full ost"><small>Preostalo od prošlog mjeseca</small><b class="${neg ? 'neg' : ''}">${neg ? 'Prekoračeno ' + eur(-p.ostalo) : eur(p.ostalo)}</b>
+    <i class="dbar"><b style="width:${pct}%" class="${neg ? 'over' : pct >= 90 ? 'near' : ''}"></b></i>
+    <p>Na račun u ${p.prosliNaziv}: ${eur(p.racun)}. Troškovi u ${p.ovajNaziv}: ${eur(p.tro)}.</p></div>`;
+}
+function bizRaspon(per, B){
+  if (per === 'mjesec') return [iso(new Date(B.y, B.m, 1)), iso(new Date(B.y, B.m + 1, 0))];
+  if (per === 'godina') return [B.y + '-01-01', B.y + '-12-31'];
+  return ['0000-01-01', '9999-12-31'];
+}
+function bizPrviMj(){ const p = all('posao').map(r => r.datum).filter(validD).sort()[0]; return (p || today()).slice(0, 7); }
+function bizMjeseci(per, B){
+  const out = [], push = (y, m) => out.push(y + '-' + String(m + 1).padStart(2, '0')), now = new Date();
+  if (per === 'godina'){ for (let m = 0; m < 12; m++) push(B.y, m); return {keys: out, cap: 'Godina ' + B.y + '.'}; }
+  if (per === 'sve'){ let [y, m] = bizPrviMj().split('-').map(Number); m--;
+    while (y < now.getFullYear() || (y === now.getFullYear() && m <= now.getMonth())){ push(y, m); if (++m > 11){ m = 0; y++; } }
+    return {keys: out, cap: 'Od prvog unosa do danas'}; }
+  for (let k = 11; k >= 0; k--){ const d = new Date(B.y, B.m - k, 1); push(d.getFullYear(), d.getMonth()); }
+  return {keys: out, cap: 'Zadnjih 12 mjeseci'};
+}
+function donutSvg(parts, total, top, bottom){
+  const R = 60, C = 2 * Math.PI * R; let off = 0, segs = '';
+  parts.forEach(p => { const len = total ? p.value / total * C : 0;
+    segs += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${p.color}" stroke-width="28" stroke-dasharray="${Math.max(0, len - 1.2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`; off += len; });
+  return `<svg viewBox="0 0 160 160" class="donut-svg" role="img" aria-label="${esc(top + ' ' + bottom)}"><circle cx="80" cy="80" r="${R}" fill="none" stroke="var(--fill)" stroke-width="28"/>${segs}
+    <text x="80" y="75" text-anchor="middle" font-size="10" fill="var(--label2)" font-weight="600">${esc(top)}</text>
+    <text x="80" y="92" text-anchor="middle" font-size="${bottom.length > 11 ? 11.5 : 13}" fill="var(--label)" font-weight="700">${esc(bottom)}</text></svg>`;
+}
+const legenda = (parts, total) => `<ul class="legend2">${parts.map(p => `<li><i style="background:${p.color}"></i><span>${esc(p.label)}</span><b>${eur(p.value)}<small>${total ? Math.round(p.value / total * 100) : 0} %</small></b></li>`).join('')}</ul>`;
+
+function vPosao(){
+  const B = ui.biz, izv = B.view === 'izv', per = izv ? B.per : 'mjesec';
+  const now = new Date(), [fy, fm] = bizPrviMj().split('-').map(Number);
+  let h = `<div class="seg">${[['unos','Unosi'],['izv','Izvještaji']].map(([k, l]) => `<a href="#posao" data-act="biz-view" data-id="${k}" class="${B.view === k ? 'on' : ''}">${l}</a>`).join('')}</div>`;
+  if (izv) h += `<div class="filters">${[['mjesec','Mjesec'],['godina','Godina'],['sve','Sve']].map(([k, l]) => `<button class="chip ${B.per === k ? 'on' : ''}" data-act="biz-per" data-id="${k}">${l}</button>`).join('')}</div>`;
+  if (per !== 'sve'){
+    const mj = per === 'mjesec', c = mj ? B.y * 12 + B.m : B.y;
+    const nxt = c >= (mj ? now.getFullYear() * 12 + now.getMonth() : now.getFullYear()), prv = c <= (mj ? fy * 12 + fm - 1 : fy);
+    h += `<div class="week-nav"><button class="icon-btn" data-act="biz-step" data-id="-1" aria-label="Prethodno razdoblje" ${prv ? 'disabled' : ''}>‹</button>
+      <b aria-live="polite">${mj ? cap(MJ[B.m]) + ' ' + B.y + '.' : B.y + '.'}</b>
+      <button class="icon-btn" data-act="biz-step" data-id="1" aria-label="Sljedeće razdoblje" ${nxt ? 'disabled' : ''}>›</button></div>`;
+  }
+  const [a, b] = bizRaspon(per, B);
+  const list = all('posao').filter(r => r.datum >= a && r.datum <= b).sort((x, y) => y.datum.localeCompare(x.datum));
+  const zb = f => list.filter(f).reduce((s, r) => s + num(r.iznos), 0);
+  const zar = zb(r => r.vrsta === 'Zarada'), kes = zb(r => r.vrsta === 'Zarada' && r.placanje !== 'Račun');
+  const nap = zb(r => r.vrsta === 'Napojnica'), tro = zb(r => r.vrsta === 'Trošak'), neto = zar + nap - tro;
+  const tekuci = !izv && B.y === now.getFullYear() && B.m === now.getMonth();
+  h += `<div class="bcards">${tekuci ? preostaloKartica() : ''}
+    <div class="bc full"><small>Zarada</small><div class="zgrid"><div><small>Keš</small><b class="z">${eur(kes)}</b></div><div><small>Račun</small><b class="z">${eur(zar - kes)}</b></div><div class="tot"><small>Zajedno</small><b class="z">${eur(zar)}</b></div></div></div>
+    <div class="bc"><small>Napojnice</small><b class="t">${eur(nap)}</b></div><div class="bc"><small>Troškovi</small><b class="e">${eur(tro)}</b></div>
+    <div class="bc full net ${neto < 0 ? 'neg' : ''}"><small>Neto</small><b>${eur(neto)}</b></div></div>`;
+
+  if (!izv){
+    if (!list.length) return h + empty('Nema unosa u ovom mjesecu', 'Dodaj zaradu, napojnicu ili trošak gumbom + dolje desno.');
+    const byD = {}; list.forEach(r => (byD[r.datum] ||= []).push(r));
+    for (const d in byD) h += `<h3>${fmtDay(d)}</h3><div class="list">` + byD[d].map(r => {
+      const sub = r.vrsta === 'Trošak' ? r.kategorija : r.vrsta === 'Zarada' ? (r.placanje || 'Keš') : '';
+      const cls = r.vrsta === 'Trošak' ? 'e' : r.vrsta === 'Napojnica' ? 't' : 'z';
+      return `<div class="row"><div class="grow" data-act="biz-uredi" data-id="${r.id}"><b>${esc(r.opis || r.vrsta)}</b><small>${esc([r.opis ? r.vrsta : '', sub].filter(Boolean).join(', '))}</small></div>
+        <span class="money biz-${cls}">${r.vrsta === 'Trošak' ? '−' : '+'}${eur(num(r.iznos))}</span></div>`; }).join('') + '</div>';
+    return h;
+  }
+  // 1) na što se trošilo
+  const cats = {}; list.filter(r => r.vrsta === 'Trošak').forEach(r => { const k = r.kategorija || 'Ostalo'; cats[k] = (cats[k] || 0) + num(r.iznos); });
+  const cp = Object.keys(cats).sort((x, y) => cats[y] - cats[x]).map(k => ({label: k, value: cats[k], color: BIZ_BOJE[k] || '#77777C'}));
+  h += `<h3>Na što se trošilo</h3><div class="list chart-box">${cp.length ? `<div class="donut">${donutSvg(cp, tro, 'Troškovi', eur(tro))}${legenda(cp, tro)}</div>` : '<p class="cmp" style="margin:4px">Nema troškova u ovom razdoblju.</p>'}</div>`;
+  // 2) keš i račun
+  const pp = [{label:'Keš', value: kes, color:'var(--acc)'}, {label:'Račun', value: zar - kes, color:'var(--acc-2)'}].filter(p => p.value > 0);
+  h += `<h3>Zarada: keš i račun</h3><div class="list chart-box">${zar ? `<div class="donut">${donutSvg(pp, zar, 'Zarada', eur(zar))}${legenda(pp, zar)}</div>` : '<p class="cmp" style="margin:4px">Nema zarade u ovom razdoblju.</p>'}</div>`;
+  // 3) i 4) po mjesecima
+  const {keys, cap: kap} = bizMjeseci(per, B), g = {};
+  keys.forEach(k => g[k] = {z: 0, n: 0, e: 0, c: {}});
+  all('posao').forEach(r => { const k = (r.datum || '').slice(0, 7); if (!g[k]) return; const v = num(r.iznos);
+    if (r.vrsta === 'Zarada') g[k].z += v; else if (r.vrsta === 'Napojnica') g[k].n += v;
+    else { g[k].e += v; const c = r.kategorija || 'Ostalo'; g[k].c[c] = (g[k].c[c] || 0) + v; } });
+  const slot = 30, L = 38, T = 12, Hh = 150, Bt = 24, W = Math.max(330, L + keys.length * slot + 8), H = T + Hh + Bt;
+  const dims = keys.length <= 12 ? ' style="width:100%;height:auto"' : ` width="${W}" height="${H}"`;
+  const xl = (k, j) => { const [yy, mm] = k.split('-').map(Number); return `<text x="${L + j * slot + slot / 2}" y="${T + Hh + 15}" text-anchor="middle" font-size="10" fill="var(--label2)">${MJ_KR[mm - 1]}${mm === 1 || j === 0 ? ' ' + String(yy).slice(2) : ''}</text>`; };
+  const mreza = (top, st, yf) => { let o = ''; for (let v = 0; v <= top + 1e-9; v += st) o += `<line x1="${L}" x2="${W - 4}" y1="${yf(v)}" y2="${yf(v)}" stroke="var(--sep)"/><text x="${L - 6}" y="${yf(v) + 3.5}" text-anchor="end" font-size="10" fill="var(--label2)">${kEur(v)}</text>`; return o; };
+  const max = Math.max(1, ...keys.map(k => Math.max(g[k].z + g[k].n, g[k].e))), st = niceStep(max), top = Math.ceil(max / st) * st, y = v => T + Hh - v / top * Hh;
+  let bars = '', net = [];
+  keys.forEach((k, j) => { const x0 = L + j * slot + 4, bw = (slot - 10) / 2, iv = g[k].z + g[k].n, ev = g[k].e, mn = cap(MJ[+k.slice(5) - 1]);
+    bars += `<rect x="${x0}" y="${y(iv)}" width="${bw}" height="${T + Hh - y(iv)}" rx="2" class="bi"><title>${esc(mn + ': zarada i napojnice ' + eur(iv))}</title></rect>
+      <rect x="${x0 + bw + 2}" y="${y(ev)}" width="${bw}" height="${T + Hh - y(ev)}" rx="2" class="be"><title>${esc(mn + ': troškovi ' + eur(ev))}</title></rect>${xl(k, j)}`;
+    net.push([L + j * slot + slot / 2, y(Math.max(0, iv - ev))]); });
+  const netL = `<polyline points="${net.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--label)" stroke-width="2" stroke-linejoin="round"/>` + net.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--label)"/>`).join('');
+  h += `<h3>Zarada i troškovi po mjesecima</h3><div class="list chart-box"><p class="cmp" style="margin:0 2px 8px">${kap}</p><div class="hscroll"><svg viewBox="0 0 ${W} ${H}"${dims} role="img" aria-label="Zarada i troškovi po mjesecima">${mreza(top, st, y)}${bars}${netL}</svg></div>
+    <div class="legend"><span><i class="bi"></i>Zarada + napojnice</span><span><i class="be"></i>Troškovi</span><span><i class="ln"></i>Neto</span></div></div>`;
+  const maxE = Math.max(1, ...keys.map(k => g[k].e)), stE = niceStep(maxE), topE = Math.ceil(maxE / stE) * stE, ye = v => T + Hh - v / topE * Hh;
+  const used = {}; let stk = '';
+  keys.forEach((k, j) => { let acc = 0;
+    BIZ_KAT.forEach(c => { const v = g[k].c[c]; if (!v) return; used[c] = 1; const y1 = ye(acc + v), hh = ye(acc) - y1;
+      stk += `<rect x="${L + j * slot + 6}" y="${y1}" width="${slot - 12}" height="${Math.max(0, hh - .8)}" fill="${BIZ_BOJE[c]}"><title>${esc(cap(MJ[+k.slice(5) - 1]) + ': ' + c + ' ' + eur(v))}</title></rect>`; acc += v; });
+    stk += xl(k, j); });
+  h += `<h3>Troškovi po mjesecima</h3><div class="list chart-box">${Object.keys(used).length ? `<div class="hscroll"><svg viewBox="0 0 ${W} ${H}"${dims} role="img" aria-label="Troškovi po mjesecima po kategorijama">${mreza(topE, stE, ye)}${stk}</svg></div>
+    <ul class="legend2 two">${BIZ_KAT.filter(c => used[c]).map(c => `<li><i style="background:${BIZ_BOJE[c]}"></i><span>${esc(c)}</span></li>`).join('')}</ul>` : '<p class="cmp" style="margin:4px">Nema troškova u ovim mjesecima.</p>'}</div>`;
+  // 5) mjesec po mjesec
+  const mm = keys.slice().reverse().filter(k => g[k].z || g[k].n || g[k].e);
+  h += `<h3>Mjesec po mjesec</h3><div class="list">${mm.length ? mm.map(k => { const v = g[k], n = v.z + v.n - v.e, [yy, m2] = k.split('-').map(Number);
+    return `<a class="row" href="#posao" data-act="biz-mj" data-id="${k}"><div class="grow"><b>${cap(MJ[m2 - 1])} ${yy}.</b><small>zarada ${eur(v.z)}, napojnice ${eur(v.n)}, troškovi ${eur(v.e)}</small></div>
+      <span class="money ${n < 0 ? 'neg' : ''}">${eur(n)}</span></a>`; }).join('') : '<div class="row"><small>Nema unosa u ovim mjesecima.</small></div>'}</div>`;
+  return h;
+}
+ACT['biz-view'] = k => { ui.biz.view = k; draw(); };
+ACT['biz-per'] = k => { ui.biz.per = k; draw(); };
+ACT['biz-step'] = (n, el) => { if (el.disabled) return; const B = ui.biz, d = Number(n);
+  if (B.view === 'izv' && B.per === 'godina') B.y += d; else { const x = new Date(B.y, B.m + d, 1); B.y = x.getFullYear(); B.m = x.getMonth(); } draw(); };
+ACT['biz-mj'] = k => { const [y, m] = k.split('-').map(Number); Object.assign(ui.biz, {view:'unos', y, m: m - 1}); scrollTo(0, 0); draw(); };
+ACT['biz-uredi'] = id => editBiz(id);
+function editBiz(id){
+  const r = id ? get('posao', id) : {id: uid(), datum: today(), vrsta: ui.bizVrsta || 'Zarada', iznos:'', opis:'', kategorija: BIZ_KAT[0], placanje:'Keš'};
+  const vis = (grp, v) => grp.split(' ').includes(v) ? '' : 'hidden';
+  const s = sheet(id ? 'Uredi unos' : 'Novi unos', `${fieldDiv('Vrsta', chips('vrsta', BIZ_VRSTE, r.vrsta))}
+    ${field('Iznos (€)', `<input name="iznos" inputmode="decimal" value="${r.iznos ? esc(String(num(r.iznos)).replace('.', ',')) : ''}" placeholder="0,00" required>`)}
+    ${dateField('Datum', 'datum', r.datum)}
+    <div data-v="Zarada" ${vis('Zarada', r.vrsta)}>${fieldDiv('Plaćanje', chips('placanje', ['Keš','Račun'], r.placanje || 'Keš'))}</div>
+    <div data-v="Trošak" ${vis('Trošak', r.vrsta)}><div class="note ost-note" id="ostInfo"></div></div>
+    <div data-v="Trošak" ${vis('Trošak', r.vrsta)}>${fieldDiv('Kategorija troška', chips('kategorija', BIZ_KAT, r.kategorija || BIZ_KAT[0]))}</div>
+    <div data-v="Napojnica Trošak" ${vis('Napojnica Trošak', r.vrsta)}>${field('Opis', `<input name="opis" maxlength="120" value="${esc(r.opis)}" placeholder="${esc(r.vrsta === 'Trošak' ? BIZ_HINT[r.kategorija || BIZ_KAT[0]] : 'npr. napojnice danas')}">`)}</div>`, {
+    save: v => { const iz = parseEur(v.iznos);
+      if (!(iz > 0)) { alert('Upiši ispravan iznos, npr. 25,50'); return false; }
+      if (!validD(v.datum)) { alert('Odaberi datum.'); return false; }
+      const novo = {id: r.id, datum: v.datum, vrsta: v.vrsta, iznos: iz.toFixed(2), opis: v.vrsta === 'Zarada' ? '' : (v.opis || ''),
+        kategorija: v.vrsta === 'Trošak' ? v.kategorija : '', placanje: v.vrsta === 'Zarada' ? (v.placanje || 'Keš') : ''};
+      ui.bizVrsta = v.vrsta; put('posao', novo);
+      if (!id) toast(`${v.vrsta} ${eur(iz)} ${v.vrsta === 'Trošak' ? 'je dodan' : 'je dodana'}`); },
+    onDel: id ? () => { del('posao', id); toast('Unos je obrisan', () => put('posao', r)); } : null,
+  });
+  const ostInfo = () => {
+    const el = $('#ostInfo', s.f); if (!el) return;
+    const p = bizPreostalo(id), iz = parseEur(s.f.iznos.value), d = s.f.datum.value;
+    const uOvom = validD(d) && d.startsWith(p.ovaj), nakon = p.ostalo - (uOvom ? iz : 0);
+    el.innerHTML = `<span>Preostalo od prošlog mjeseca</span><b class="${p.ostalo < 0 ? 'neg' : ''}">${eur(p.ostalo)}</b>` +
+      (!uOvom ? `<small>Ovaj trošak nije u ${p.ovajNaziv}, pa ne smanjuje preostalo.</small>`
+        : iz ? `<small>Nakon ovog troška: <b class="${nakon < 0 ? 'neg' : ''}">${nakon < 0 ? 'prekoračeno ' + eur(-nakon) : eur(nakon)}</b></small>` : `<small>Na račun u ${p.prosliNaziv}: ${eur(p.racun)}, potrošeno ${eur(p.tro)}.</small>`);
+  };
+  ostInfo();
+  s.f.iznos.addEventListener('input', ostInfo);
+  s.f.addEventListener('change', e => { if (e.target.name === 'datum' || e.target.name === 'vrsta') ostInfo(); });
+  s.f.addEventListener('change', e => {
+    if (e.target.name === 'vrsta') s.f.querySelectorAll('[data-v]').forEach(d => d.hidden = !d.dataset.v.split(' ').includes(e.target.value));
+    if (e.target.name === 'vrsta' || e.target.name === 'kategorija'){ const vr = s.f.querySelector('[name=vrsta]:checked').value;
+      s.f.opis.placeholder = vr === 'Trošak' ? BIZ_HINT[s.f.querySelector('[name=kategorija]:checked').value] : 'npr. napojnice danas'; }
+  });
 }
 
 /* ================= DANAS ================= */
@@ -1349,6 +1671,7 @@ ACT['s-test'] = async () => {
 };
 ACT['s-sync'] = async () => { await pull(); if (isDirty()) await push(); draw(); };
 
+renderNav();
 route();
 odrzavanje();
 pull();
