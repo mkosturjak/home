@@ -286,7 +286,18 @@ body.side-open .side{transform:none;visibility:visible}
 .sum3 b{font-family:var(--round);font-variant-numeric:tabular-nums;font-size:clamp(13px,3.9vw,1rem);font-weight:600;white-space:nowrap}
 .money{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .money.plus,.sum3 .plus{color:var(--acc)}
-.bar{display:grid;grid-template-columns:96px 1fr auto auto;gap:10px;align-items:center;padding:9px 16px;font-size:.94rem}
+.money.minus,.sum3 .minus{color:var(--red)}
+.total b.pos{color:var(--acc)}
+.sum3 .s-in{background:var(--acc-tint)}.sum3 .s-out{background:var(--red-tint)}
+.sum3 small{color:var(--label)!important;opacity:.75}
+.bar span{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;white-space:nowrap;color:var(--label)}
+.kd{flex:none;width:10px;height:10px;border-radius:3px}
+.bar em{color:var(--label)!important;font-weight:600}
+.bar em.minus{color:var(--red)!important}
+.cmp.trend{color:var(--label)}.cmp.trend b{font-weight:700}.cmp.trend.up b{color:var(--red)}.cmp.trend.down b{color:var(--acc)}
+.bud em.pos{color:var(--acc);font-weight:600}
+.chart .tl{fill:var(--label)!important;opacity:.75}
+.bar{display:grid;grid-template-columns:110px 1fr auto auto;gap:10px;align-items:center;padding:9px 16px;font-size:.94rem}
 .bar i{display:block;height:8px;border-radius:4px;background:var(--exp)}
 .bar em{font-style:normal;color:var(--label2);font-variant-numeric:tabular-nums;font-size:.88rem}
 .note{background:var(--acc-tint);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:.94rem}
@@ -363,7 +374,7 @@ body.side-open .side{transform:none;visibility:visible}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.16';
+const VERZIJA = 'v.27.11.17';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -1142,6 +1153,9 @@ function editRok(id){
 /* ================= TROŠKOVI ================= */
 const TR_KAT = ['Hrana','Kućanstvo','Režije','Auto','Zdravlje','Djeca','Ljubimci','Izlasci','Odjeća','Ostalo'];
 const PR_KAT = ['Plaća','Honorar','Povrat novca','Poklon','Ostali prihod'];
+const KAT_BOJE = {'Hrana':'#E08A2E','Kućanstvo':'#5470A8','Režije':'#D4B23A','Auto':'#3F8A7A','Zdravlje':'#C24D5F','Djeca':'#9B4F8E',
+  'Ljubimci':'#8C7A6B','Izlasci':'#D9622E','Odjeća':'#7A8B4E','Ostalo':'#8E8E93'};
+const katBoja = k => KAT_BOJE[k] || '#8E8E93';
 const isPrihod = r => PR_KAT.includes(r.kategorija);
 const KAT_KW = [
   ['Prihod','Plaća','plaća placa plaću'], ['Prihod','Honorar','honorar ugovor o djelu'], ['Prihod','Povrat novca','povrat'],
@@ -1219,15 +1233,15 @@ function vTroskovi(){
   if (!items.length) return h + empty(ui.osoba ? `${ui.osoba} nema unosa u ovom razdoblju` : 'Nema unosa u ovom razdoblju', 'Dodaj trošak ili prihod, npr. plaću, gumbom + dolje desno.');
   if (inc.length){
     const ost = sumI - sumE;
-    h += `<div class="total"><b class="${ost < 0 ? 'neg' : ''}">${eur(ost)}</b><small>ostatak u razdoblju</small></div>
-      <div class="sum3"><div><small>Prihodi</small><b class="plus">${eur(sumI)}</b></div><div><small>Troškovi</small><b>${eur(sumE)}</b></div>
+    h += `<div class="total"><b class="${ost < 0 ? 'neg' : 'pos'}">${ost > 0 ? '+' : ost < 0 ? '−' : ''}${eur(Math.abs(ost))}</b><small>ostatak u razdoblju</small></div>
+      <div class="sum3"><div class="s-in"><small>Prihodi</small><b class="plus">+${eur(sumI)}</b></div><div class="s-out"><small>Troškovi</small><b class="minus">−${eur(sumE)}</b></div>
       <div><small>Potrošeno</small><b>${Math.round(sumE / sumI * 100)} %</b></div></div>`;
-  } else h += `<div class="total"><b>${eur(sumE)}</b><small>troškovi u razdoblju</small></div>`;
+  } else h += `<div class="total"><b class="neg">−${eur(sumE)}</b><small>troškovi u razdoblju</small></div>`;
 
   const pp = period(per, ui.off[per] - 1);
   const prevE = zbroj(all('troskovi').filter(r => r.datum >= pp.start && r.datum <= pp.end && !isPrihod(r) && zaOsobu(r)));
   if (prevE && sumE){ const d = Math.round((sumE - prevE) / prevE * 100);
-    h += `<p class="cmp">Troškovi su ${d === 0 ? 'isti kao' : (d > 0 ? d + ' % veći nego' : -d + ' % manji nego')} ${PRETH[per]} (${eur(prevE)}).</p>`; }
+    h += `<p class="cmp trend ${d > 0 ? 'up' : d < 0 ? 'down' : ''}"><b>${d > 0 ? '▲ ' + d + ' %' : d < 0 ? '▼ ' + (-d) + ' %' : '='}</b> troškovi ${d === 0 ? 'isti kao' : d > 0 ? 'veći nego' : 'manji nego'} ${PRETH[per]} (${eur(prevE)})</p>`; }
 
   if (p.buckets.length){
     const bk = p.buckets.map(b => { const r = items.filter(x => x.datum >= b.from && x.datum <= b.to);
@@ -1239,7 +1253,7 @@ function vTroskovi(){
     const byK = {}; exp.forEach(r => byK[r.kategorija || 'Ostalo'] = (byK[r.kategorija || 'Ostalo'] || 0) + num(r.iznos));
     const max = Math.max(...Object.values(byK));
     h += '<h3>Na što trošiš</h3><div class="list" style="padding:6px 0">' + Object.entries(byK).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
-      `<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(3, v / max * 100)}%"></i><em>${Math.round(v / sumE * 100)} %</em><em>${eur(v)}</em></div>`).join('') + '</div>';
+      `<div class="bar"><span><i class="kd" style="background:${katBoja(k)}"></i>${esc(k)}</span><i style="width:${Math.max(3, v / max * 100)}%;background:${katBoja(k)}"></i><em>${Math.round(v / sumE * 100)} %</em><em class="minus">−${eur(v)}</em></div>`).join('') + '</div>';
     if (p.unit){ const u = units(p, per);
       h += `<p class="cmp">Prosječno trošiš ${eur(sumE / u)} ${p.unit}${sumI && per === 'godina' ? `, a prihod je prosječno ${eur(sumI / u)} ${p.unit}` : ''}.</p>`; }
   }
@@ -1249,7 +1263,7 @@ function vTroskovi(){
       const e = zbroj(r.filter(x => !isPrihod(x))), i = zbroj(r.filter(isPrihod));
       if (!r.length) return '';
       return `<div class="row"><div class="grow" ${o !== null ? `data-act="osoba" data-id="${esc(o)}"` : ''}><b>${esc(naziv)}</b>
-        <small>${i ? 'prihodi ' + eur(i) + ', ' : ''}${sumE ? Math.round(e / sumE * 100) + ' % troškova' : ''}</small></div><span class="money">${eur(e)}</span></div>`; };
+        <small>${i ? 'prihodi ' + eur(i) + ', ' : ''}${sumE ? Math.round(e / sumE * 100) + ' % troškova' : ''}</small></div><span class="money minus">−${eur(e)}</span></div>`; };
     const redovi = osobe.map(o => red(o, o)).join('') + red(null, 'Bez upisane osobe');
     if (redovi) h += `<h3>Po osobama</h3><div class="list">${redovi}</div>`;
   }
@@ -1259,7 +1273,7 @@ function vTroskovi(){
     for (const d in byD) h += `<h3>${per === 'dan' ? 'Unosi' : fmtDay(d)}</h3><div class="list">` + byD[d].map(r => { const pr = isPrihod(r);
       return `<div class="row"><div class="grow" data-act="uredi-t" data-id="${r.id}">
       <b>${esc(r.opis || r.kategorija)}</b><small>${[r.opis ? r.kategorija : '', r.platio].filter(Boolean).map(esc).join(', ')}</small></div>
-      <span class="money ${pr ? 'plus' : ''}">${pr ? '+' : '−'}${eur(num(r.iznos))}</span></div>`; }).join('') + '</div>';
+      <span class="money ${pr ? 'plus' : 'minus'}">${pr ? '+' : '−'}${eur(num(r.iznos))}</span></div>`; }).join('') + '</div>';
   }
   return h;
 }
@@ -1314,7 +1328,7 @@ function budzetBlok(mj, uredi){
   return `<h3>Budžet: ${eur(ukP)} od ${eur(ukB)}</h3><div class="list" style="padding:4px 0">` + b.map(x => {
     const lim = num(x.iznos), sp = potrosenoKat(mj, x.id), pct = sp / lim, ost = lim - sp;
     return `<div class="bud"><span>${esc(x.id)}</span><i class="${pct >= 1 ? 'over' : pct >= .9 ? 'near' : ''}"><b style="width:${Math.min(100, pct * 100)}%"></b></i>
-      <em class="${ost < 0 ? 'neg' : ''}">${ost >= 0 ? 'još ' + eur(ost) : 'preko ' + eur(-ost)}</em></div>`; }).join('') + '</div>';
+      <em class="${ost < 0 ? 'neg' : 'pos'}">${ost >= 0 ? 'još ' + eur(ost) : 'preko ' + eur(-ost)}</em></div>`; }).join('') + '</div>';
 }
 function planBlok(){
   const st = all('stalni'), mj = st.reduce((s, x) => s + (isPrihod(x) ? 0 : num(x.iznos)), 0);
@@ -1338,7 +1352,7 @@ function vStalni(){
   h += '<div class="list">' + st.map(x => { const pr = isPrihod(x);
     return `<div class="row"><div class="grow" data-act="uredi-st" data-id="${x.id}"><b>${esc(x.naziv)}</b>
       <small>svakog ${num(x.dan) || 1}. u mjesecu, ${esc(x.kategorija)}${x.platio ? ', ' + esc(x.platio) : ''}</small></div>
-      <span class="money ${pr ? 'plus' : ''}">${pr ? '+' : '−'}${eur(num(x.iznos))}</span></div>`; }).join('') + '</div>';
+      <span class="money ${pr ? 'plus' : 'minus'}">${pr ? '+' : '−'}${eur(num(x.iznos))}</span></div>`; }).join('') + '</div>';
   const t = st.filter(x => !isPrihod(x)).reduce((s, x) => s + num(x.iznos), 0), p = st.filter(isPrihod).reduce((s, x) => s + num(x.iznos), 0);
   h += `<p class="cmp">Mjesečno: troškovi ${eur(t)}${p ? `, prihodi ${eur(p)}, ostaje ${eur(p - t)}` : ''}.</p>`;
   return h;
