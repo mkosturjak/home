@@ -394,7 +394,7 @@ body.side-open .side{transform:none;visibility:visible}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.20';
+const VERZIJA = 'v.27.11.21';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -851,7 +851,20 @@ function trgIkona(t, size = 22){
   const ini = esc(String(t.naziv || '?').replace(/[^0-9A-Za-zČĆĐŠŽčćđšžÄÖÜäöü]/g, '').slice(0, 2) || '?');
   const dom = trgDomena(t.web);
   return `<span class="tico" style="width:${size}px;height:${size}px;font-size:${Math.max(9, Math.round(size * .46))}px" aria-hidden="true"><b>${ini}</b>${dom ?
-    `<img src="${IKONA_IZVORI[0](dom)}" data-dom="${esc(dom)}" data-i="0" alt="" referrerpolicy="no-referrer" onerror="ikonaDalje(this)" onload="ikonaUcitana(this)">` : ''}</span>`;
+    ikonaImg(dom) : ''}</span>`;
+}
+// Zapamti koji izvor ikone radi za koju trgovinu, da se kod svakog osvježavanja popisa ikone ne traže ponovno preko interneta
+let ikoneMem = (() => { try { return JSON.parse(localStorage.getItem('dom-ikone')) || {}; } catch { return {}; } })();
+function ikonaZapamti(dom, i){
+  if (ikoneMem[dom]?.i === i) return;
+  ikoneMem[dom] = {i, t: Date.now()};
+  try { localStorage.setItem('dom-ikone', JSON.stringify(ikoneMem)); } catch {}
+}
+function ikonaImg(dom){
+  const m = ikoneMem[dom];
+  if (m && m.i < 0 && Date.now() - m.t < 7 * 864e5) return '';          // nema ikone: ne traži ponovno tjedan dana
+  const i = m && m.i >= 0 ? m.i : 0, poznato = m && m.i >= 0 ? '1' : '';
+  return `<img src="${IKONA_IZVORI[i](dom)}" data-dom="${esc(dom)}" data-i="${i}" data-poznato="${poznato}" class="${poznato ? 'ok' : ''}" alt="" referrerpolicy="no-referrer" onerror="ikonaDalje(this)" onload="ikonaUcitana(this)">`;
 }
 // Redom se probaju tri izvora; prvi koji vrati pravu ikonu ostaje. Početna slova vide se samo ako nijedan ne uspije (npr. bez interneta).
 const IKONA_IZVORI = [
@@ -860,12 +873,17 @@ const IKONA_IZVORI = [
   d => `https://icons.duckduckgo.com/ip3/${encodeURIComponent(d)}.ico`,
 ];
 function ikonaDalje(img){
+  if (!navigator.onLine){ img.remove(); return; }                        // bez interneta: ništa ne pamti
+  if (img.dataset.poznato){ delete ikoneMem[img.dataset.dom]; img.dataset.poznato = ''; img.classList.remove('ok'); }
   const i = Number(img.dataset.i) + 1;
-  if (i >= IKONA_IZVORI.length){ img.remove(); return; }
+  if (i >= IKONA_IZVORI.length){ ikonaZapamti(img.dataset.dom, -1); img.remove(); return; }
   img.dataset.i = i; img.src = IKONA_IZVORI[i](img.dataset.dom);
 }
 // Google za nepoznate stranice vraća sitnu sivu kuglu (16 px), pa takvu preskačemo
-function ikonaUcitana(img){ if (img.dataset.i === '0' && img.naturalWidth <= 16) ikonaDalje(img); else img.classList.add('ok'); }
+function ikonaUcitana(img){
+  if (img.dataset.i === '0' && img.naturalWidth <= 16) return ikonaDalje(img);
+  img.classList.add('ok'); ikonaZapamti(img.dataset.dom, Number(img.dataset.i));
+}
 function seedTrgovine(){
   if (localStorage.getItem('dom-trg-seed') || (sheetUrl && !lastOk)) return 0;
   let n = 0;
