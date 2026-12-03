@@ -394,7 +394,7 @@ body.side-open .side{transform:none;visibility:visible}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.19';
+const VERZIJA = 'v.27.11.20';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -484,10 +484,10 @@ const get = (k, id) => data.c[k][id];
 function mark(k, id){ data.seq = (data.seq || 0) + 1; data.dirty[k][id] = data.seq; }
 function put(k, rec){ data.c[k][rec.id] = {...rec}; mark(k, rec.id); saved(); }
 function del(k, id){ delete data.c[k][id]; mark(k, id); saved(); }
-function saved(){ persist(); clearTimeout(timer); timer = setTimeout(push, 1500); draw(); }
+function saved(){ persist(); clearTimeout(timer); timer = setTimeout(push, 700); draw(); }
 
 /* ---------- sinkronizacija ---------- */
-let timer = null, busy = false, lastErr = '', lastOk = 0;
+let timer = null, busy = false, lastErr = '', lastOk = 0, tPush = 0, tPull = 0;
 const isDirty = () => COLL.some(k => Object.keys(data.dirty[k]).length);
 const toRows = k => all(k).map(r => COLS[k].map(c => r[c] ?? ''));
 
@@ -511,9 +511,11 @@ async function push(){
       const sent = {}, payload = {};
       for (const k of COLL) if (Object.keys(data.dirty[k]).length){ sent[k] = {...data.dirty[k]}; payload[k] = toRows(k); }
       if (!Object.keys(payload).length) break;
+      const t0 = performance.now();
       const res = await fetch(sheetUrl, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify({k: tajna, base: data.base, data: payload, sheme: SHEME}) });
       const out = await res.json();
+      tPush = performance.now() - t0;
       if (out.ok){
         data.base = out.updated;
         if (out.server) setServer(out.server);
@@ -535,7 +537,9 @@ async function pull(){
   if (!sheetUrl || busy) return setStatus();
   try {
     const u = sheetUrl + (tajna ? (sheetUrl.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(tajna) : '');
+    const t0 = performance.now();
     const out = await (await fetch(u)).json();
+    tPull = performance.now() - t0;
     if (!out.ok) throw new Error(out.error || 'Nepoznata greška');
     setServer(out.server || 1);
     if (out.updated > data.base) merge(out.data, out.updated);
@@ -565,7 +569,7 @@ function setStatus(){
     if (busy){ cls = 'busy'; txt = 'šaljem…'; }
     else if (lastErr === 'offline'){ cls = 'wait'; txt = 'bez interneta'; }
     else if (lastErr){ cls = 'err'; txt = 'greška'; }
-    else if (isDirty()){ cls = 'wait'; txt = 'čeka slanje'; }
+    else if (isDirty()){ cls = 'busy'; txt = 'šaljem…'; }
     else { cls = 'ok'; txt = 'spremljeno'; }
   }
   dot.className = 'dot ' + cls; t.textContent = txt;
@@ -1757,6 +1761,8 @@ function vPostavke(){
     <div class="note">${!sheetUrl ? 'Aplikacija radi samo na ovom uređaju dok ne upišeš link skripte.' :
       lastErr && lastErr !== 'offline' ? `<span class="err">Zadnja greška: ${esc(lastErr)}</span>` :
       lastOk ? 'Zadnja sinkronizacija: ' + new Date(lastOk).toLocaleTimeString('hr-HR', {hour:'2-digit', minute:'2-digit'}) : 'Povezano s tablicom.'}
+      ${tPush || tPull ? `<br>Trajanje: ${tPush ? 'slanje ' + (tPush / 1000).toFixed(1).replace('.', ',') + ' s' : ''}${tPush && tPull ? ', ' : ''}${tPull ? 'čitanje ' + (tPull / 1000).toFixed(1).replace('.', ',') + ' s' : ''}` : ''}
+      ${sheetUrl && lastOk ? `<br>Verzija skripte: ${serverVer >= 3 ? 'nova (' + serverVer + ')' : 'stara (' + serverVer + '), zamijeni Code.gs'}` : ''}
       ${isDirty() ? '<br>Ima promjena koje još nisu poslane.' : ''}</div>
     ${sheetUrl ? `<button class="btn ghost wide" data-act="s-test">Provjeri vezu</button><div class="note" id="diag" hidden style="white-space:pre-wrap"></div>
       <button class="btn ghost wide" data-act="s-sync">Sinkroniziraj sada</button>` : ''}
@@ -1787,10 +1793,12 @@ ACT['s-test'] = async () => {
   const u = sheetUrl + (tajna ? (sheetUrl.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(tajna) : '');
   let msg;
   try {
+    const tt0 = performance.now();
     const res = await fetch(u);
     const txt = await res.text();
     let j = null; try { j = JSON.parse(txt); } catch {}
-    if (j && j.ok) msg = '✓ Veza radi: skripta odgovara i šifra je ispravna.\nAko spremanje i dalje ne radi, napravi novu verziju implementacije (✏️ → Nova verzija).';
+    const ms = ((performance.now() - tt0) / 1000).toFixed(1).replace('.', ',');
+    if (j && j.ok) msg = `✓ Veza radi (odgovor za ${ms} s, skripta verzija ${j.server || 1}).` + '\nAko spremanje i dalje ne radi, napravi novu verziju implementacije (✏️ → Nova verzija).';
     else if (j) msg = 'Skripta odgovara, ali javlja:\n„' + j.error + '”';
     else msg = 'Link vraća stranicu umjesto podataka (HTTP ' + res.status + '):\n„' + txt.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '”';
   } catch (e) {
