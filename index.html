@@ -394,7 +394,7 @@ body.side-open .side{transform:none;visibility:visible}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.21';
+const VERZIJA = 'v.27.11.23';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -536,12 +536,14 @@ async function push(){
 async function pull(){
   if (!sheetUrl || busy) return setStatus();
   try {
-    const u = sheetUrl + (tajna ? (sheetUrl.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(tajna) : '');
+    const u = sheetUrl + (sheetUrl.includes('?') ? '&' : '?') + (tajna ? 'k=' + encodeURIComponent(tajna) + '&' : '');
     const t0 = performance.now();
-    const out = await (await fetch(u)).json();
-    tPull = performance.now() - t0;
+    // prvo samo broj verzije (brzo); cijele podatke traži samo ako je netko drugi nešto promijenio
+    let out = await (await fetch(u + 'a=v')).json();
     if (!out.ok) throw new Error(out.error || 'Nepoznata greška');
     setServer(out.server || 1);
+    if (out.updated > data.base && !out.data){ out = await (await fetch(u + 'a=sve')).json(); if (!out.ok) throw new Error(out.error || 'Nepoznata greška'); }
+    tPull = performance.now() - t0;
     if (out.updated > data.base) merge(out.data, out.updated);
     lastErr = ''; lastOk = Date.now();
   } catch (e) { lastErr = opisGreske(e); }
@@ -910,7 +912,7 @@ function vKupovina(){
   const cnt = id => svaAkt.filter(r => r.trgovina === id).length;
   let h = `<div class="tchips" role="group" aria-label="Trgovina">
     <button class="tchip ${!ui.trg ? 'on' : ''}" data-act="trg" data-id="">Sve<em>${svaAkt.length || ''}</em></button>
-    ${trgs.map(t => `<button class="tchip ${ui.trg === t.id ? 'on' : ''}" data-act="trg" data-id="${esc(t.id)}">${trgIkona(t, 20)}${esc(t.naziv)}${cnt(t.id) ? `<em>${cnt(t.id)}</em>` : ''}</button>`).join('')}
+    ${trgs.slice().sort((a, b) => cnt(b.id) - cnt(a.id) || trgRed(a.id) - trgRed(b.id) || a.naziv.localeCompare(b.naziv, 'hr')).map(t => `<button class="tchip ${ui.trg === t.id ? 'on' : ''}" data-act="trg" data-id="${esc(t.id)}">${trgIkona(t, 20)}${esc(t.naziv)}${cnt(t.id) ? `<em>${cnt(t.id)}</em>` : ''}</button>`).join('')}
     <button class="tchip ed" data-act="trg-uredi" aria-label="Uredi trgovine">${IC.uredi}</button></div>`;
   if (sel) h += `<p class="cmp" style="margin:-4px 4px 10px">Prikazano: ${esc(sel.naziv)} i stavke bez trgovine.</p>`;
   h += `<form class="qa" id="qaf"><input id="qa" name="n" placeholder="${sel ? 'Dodaj za ' + esc(sel.naziv) + ', npr. mlijeko 2' : 'Dodaj, npr. mlijeko 2'}" list="qal" enterkeyhint="send" aria-label="Nova stavka"><button class="btn primary">Dodaj</button>
@@ -1709,7 +1711,7 @@ function editBiz(id){
 /* ================= DANAS ================= */
 function poTrgovinama(){
   const a = all('kupovina').filter(r => r.kupljeno !== '1'), out = [];
-  trgovine(true).forEach(t => { const n = a.filter(r => r.trgovina === t.id).length; if (n) out.push(t.naziv + ' ' + n); });
+  trgovine(true).map(t => [t.naziv, a.filter(r => r.trgovina === t.id).length]).filter(x => x[1]).sort((x, y) => y[1] - x[1]).forEach(x => out.push(x[0] + ' ' + x[1]));
   const b = a.filter(r => !r.trgovina || !get('trgovine', r.trgovina)).length;
   if (b && out.length) out.push('bilo gdje ' + b);
   return out.join(', ');
