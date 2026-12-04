@@ -293,6 +293,13 @@ body.side-open .side{transform:none;visibility:visible}
 .trg-ed{align-items:center}
 .trg-ed > span:not(.tico){flex:1;min-width:0}
 .trg-ed .tico{margin:0 2px}
+.scan{margin:0 0 12px}
+.scan .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;background:var(--acc-tint);color:var(--acc)}
+.scan .btn svg{width:22px;height:22px}
+.scan .btn:disabled{opacity:.55}
+.scan-st{margin:8px 4px 0;font-size:.88rem;color:var(--label)}
+.scan-st.ok{color:var(--acc);font-weight:600}
+.scan-st.warn{color:var(--orange)}
 .rec .tags{display:flex;gap:6px;flex-wrap:wrap}
 
 /* ---------- Novac ---------- */
@@ -394,7 +401,7 @@ body.side-open .side{transform:none;visibility:visible}
 </div>
 
 <script>
-const VERZIJA = 'v.27.11.23';
+const VERZIJA = 'v.27.11.24';
 
 /* ---------- pomoćne ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -646,7 +653,7 @@ function badges(){
 }
 
 /* ---------- bočni izbornik i donja traka ---------- */
-const IC = {"danas": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v1.5H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 10.5h20V19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.7 2.7a1 1 0 0 0-1.4.1l-3.2 3.7-1.6-1.6a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.5-.1l3.8-4.5a1 1 0 0 0-.1-1.4z\"/></svg>", "kupovina": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.6 3.2h2.1c.6 0 1.1.4 1.2 1l.3 1.6h14.4c.8 0 1.3.7 1.1 1.5l-1.6 6.4c-.2.7-.8 1.2-1.5 1.2H8.3l.3 1.5h10a1 1 0 1 1 0 2H7.8c-.6 0-1.1-.4-1.2-1L4 5.2H2.6a1 1 0 1 1 0-2z\"/><circle cx=\"9\" cy=\"20.6\" r=\"1.6\"/><circle cx=\"17.4\" cy=\"20.6\" r=\"1.6\"/></svg>", "smocnica": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 2h10a3 3 0 0 1 3 3v4H4V5a3 3 0 0 1 3-3zm1.5 3.2a1 1 0 0 0-1 1v.6a1 1 0 0 0 2 0v-.6a1 1 0 0 0-1-1zM4 10.6h16V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zm4.5 2.6a1 1 0 0 0-1 1v2.6a1 1 0 0 0 2 0v-2.6a1 1 0 0 0-1-1z\"/></svg>", "jelovnik": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5.2 2.2a.9.9 0 0 1 .9.9v5.1h.9V3.1a.9.9 0 0 1 1.8 0v5.1H9.7V3.1a.9.9 0 0 1 1.8 0v5.7a3.3 3.3 0 0 1-2.4 3.2v9a1.2 1.2 0 0 1-2.4 0v-9a3.3 3.3 0 0 1-2.4-3.2V3.1a.9.9 0 0 1 .9-.9zM17.6 2.2c.7 0 1.2.5 1.2 1.2V21a1.2 1.2 0 0 1-2.4 0v-6.4h-1.6a.9.9 0 0 1-.9-1c.2-5.8 1.4-11.4 3.7-11.4z\"/></svg>", "troskovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 4h14a3 3 0 0 1 3 3v1.2H2V7a3 3 0 0 1 3-3zM2 10.4h20V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.5 4.2a1 1 0 1 0 0 2h2.5a1 1 0 1 0 0-2z\"/></svg>", "recepti": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 2h11a2 2 0 0 1 2 2v14a1 1 0 0 1-1 1H6.5a1.5 1.5 0 0 0 0 3H18a1 1 0 1 1 0 2H6.5A3.5 3.5 0 0 1 3 20.5V5a3 3 0 0 1 3-3zm3 5h6v2H9z\"/></svg>", "poslovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm10.7 5.3a1 1 0 0 0-1.4 0L11 12.6l-1.8-1.8a1 1 0 0 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l5-5a1 1 0 0 0 0-1.4z\"/></svg>", "rokovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5a1 1 0 1 0-2 0v5c0 .3.1.5.3.7l3 3a1 1 0 0 0 1.4-1.4L13 11.6z\"/></svg>", "posao": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M9 3h6a2 2 0 0 1 2 2v1h2a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2V5a2 2 0 0 1 2-2zm0 2v1h6V5z\"/></svg>", "postavke": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "uredi": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>"};
+const IC = {"kamera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></svg>", "danas": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v1.5H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 10.5h20V19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.7 2.7a1 1 0 0 0-1.4.1l-3.2 3.7-1.6-1.6a1 1 0 0 0-1.4 1.4l2.4 2.4a1 1 0 0 0 1.5-.1l3.8-4.5a1 1 0 0 0-.1-1.4z\"/></svg>", "kupovina": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M2.6 3.2h2.1c.6 0 1.1.4 1.2 1l.3 1.6h14.4c.8 0 1.3.7 1.1 1.5l-1.6 6.4c-.2.7-.8 1.2-1.5 1.2H8.3l.3 1.5h10a1 1 0 1 1 0 2H7.8c-.6 0-1.1-.4-1.2-1L4 5.2H2.6a1 1 0 1 1 0-2z\"/><circle cx=\"9\" cy=\"20.6\" r=\"1.6\"/><circle cx=\"17.4\" cy=\"20.6\" r=\"1.6\"/></svg>", "smocnica": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 2h10a3 3 0 0 1 3 3v4H4V5a3 3 0 0 1 3-3zm1.5 3.2a1 1 0 0 0-1 1v.6a1 1 0 0 0 2 0v-.6a1 1 0 0 0-1-1zM4 10.6h16V19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zm4.5 2.6a1 1 0 0 0-1 1v2.6a1 1 0 0 0 2 0v-2.6a1 1 0 0 0-1-1z\"/></svg>", "jelovnik": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5.2 2.2a.9.9 0 0 1 .9.9v5.1h.9V3.1a.9.9 0 0 1 1.8 0v5.1H9.7V3.1a.9.9 0 0 1 1.8 0v5.7a3.3 3.3 0 0 1-2.4 3.2v9a1.2 1.2 0 0 1-2.4 0v-9a3.3 3.3 0 0 1-2.4-3.2V3.1a.9.9 0 0 1 .9-.9zM17.6 2.2c.7 0 1.2.5 1.2 1.2V21a1.2 1.2 0 0 1-2.4 0v-6.4h-1.6a.9.9 0 0 1-.9-1c.2-5.8 1.4-11.4 3.7-11.4z\"/></svg>", "troskovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M5 4h14a3 3 0 0 1 3 3v1.2H2V7a3 3 0 0 1 3-3zM2 10.4h20V17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zm13.5 4.2a1 1 0 1 0 0 2h2.5a1 1 0 1 0 0-2z\"/></svg>", "recepti": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 2h11a2 2 0 0 1 2 2v14a1 1 0 0 1-1 1H6.5a1.5 1.5 0 0 0 0 3H18a1 1 0 1 1 0 2H6.5A3.5 3.5 0 0 1 3 20.5V5a3 3 0 0 1 3-3zm3 5h6v2H9z\"/></svg>", "poslovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm10.7 5.3a1 1 0 0 0-1.4 0L11 12.6l-1.8-1.8a1 1 0 0 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l5-5a1 1 0 0 0 0-1.4z\"/></svg>", "rokovi": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5a1 1 0 1 0-2 0v5c0 .3.1.5.3.7l3 3a1 1 0 0 0 1.4-1.4L13 11.6z\"/></svg>", "posao": "<svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><path fill-rule=\"evenodd\" d=\"M9 3h6a2 2 0 0 1 2 2v1h2a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2V5a2 2 0 0 1 2-2zm0 2v1h6V5z\"/></svg>", "postavke": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/></svg>", "uredi": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>"};
 const MODULI = [
   {id:'danas', label:'Danas', grupa:'Kuća'}, {id:'kupovina', label:'Kupovina', grupa:'Kuća'},
   {id:'smocnica', label:'Smočnica', grupa:'Kuća'}, {id:'jelovnik', label:'Jelovnik', grupa:'Kuća'},
@@ -962,14 +969,15 @@ function zavrsiKupovinu(tid){
   const t = tid ? get('trgovine', tid) : null;
   const kat = t ? (TRG_KAT[t.id] || (guessKat(t.naziv)?.[0] === 'Trošak' ? guessKat(t.naziv)[1] : 'Hrana')) : 'Hrana';
   const opisi = [...new Set([...trgovine().map(x => x.naziv), ...all('troskovi').filter(r => r.kategorija === 'Hrana' && r.opis).map(r => r.opis)])];
-  sheet('Kupovina je gotova', `<p class="cmp" style="margin:0 4px 12px">Upiši iznos s računa i spremit ću ga u Novac.</p>
+  sheet('Kupovina je gotova', `<p class="cmp" style="margin:0 4px 12px">Upiši iznos s računa ili ga slikaj, i spremit ću ga u Novac.</p>
+    ${scanBlok()}<input type="hidden" name="datum" value="">
     ${field('Iznos (€)', `<input name="iznos" inputmode="decimal" placeholder="0,00" required>`)}
     ${field('Trgovina', `<input name="opis" list="trg" placeholder="npr. Konzum" value="${t ? esc(t.naziv) : ''}">`)}<datalist id="trg">${opisi.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
     ${fieldDiv('Kategorija', chips('kategorija', TR_KAT, kat))}
     ${osobe.length ? fieldDiv('Platio/la', chips('platio', osobe, osobe[0])) : ''}`, {
     saveLabel: 'Spremi trošak',
     save: v => { if (!parseEur(v.iznos)) { alert('Upiši iznos, npr. 34,50'); return false; }
-      const r = {id: uid(), datum: today(), iznos: parseEur(v.iznos).toFixed(2), kategorija: v.kategorija || 'Hrana', opis: v.opis || 'Kupovina', platio: v.platio || ''};
+      const r = {id: uid(), datum: validD(v.datum) ? v.datum : today(), iznos: parseEur(v.iznos).toFixed(2), kategorija: v.kategorija || 'Hrana', opis: v.opis || 'Kupovina', platio: v.platio || ''};
       put('troskovi', r); toast(budzetPoruka(r) || 'Spremljeno u Novac: ' + eur(num(r.iznos))); },
   });
 }
@@ -1417,7 +1425,7 @@ ACT['uredi-t'] = id => editTrosak(id);
 function editTrosak(id){
   const r = id ? get('troskovi', id) : {id: uid(), datum: today(), iznos:'', kategorija:'Hrana', opis:'', platio: osobe[0] || ''};
   const v0 = isPrihod(r) ? 'Prihod' : 'Trošak';
-  const s = sheet(id ? 'Uredi unos' : 'Novi unos', `${fieldDiv('Vrsta', chips('vrsta', ['Trošak','Prihod'], v0))}
+  const s = sheet(id ? 'Uredi unos' : 'Novi unos', `${id ? '' : scanBlok()}${fieldDiv('Vrsta', chips('vrsta', ['Trošak','Prihod'], v0))}
     ${field('Iznos (€)', `<input name="iznos" inputmode="decimal" value="${esc(r.iznos)}" required placeholder="0,00">`)}
     ${field('Opis', `<input name="opis" value="${esc(r.opis)}" list="opisi" placeholder="npr. Konzum, HEP, plaća">`)}
     <datalist id="opisi">${[...new Set(all('troskovi').map(x => x.opis).filter(Boolean))].map(o => `<option value="${esc(o)}">`).join('')}</datalist>
@@ -1674,7 +1682,7 @@ ACT['biz-uredi'] = id => editBiz(id);
 function editBiz(id){
   const r = id ? get('posao', id) : {id: uid(), datum: today(), vrsta: ui.bizVrsta || 'Zarada', iznos:'', opis:'', kategorija: BIZ_KAT[0], placanje:'Keš'};
   const vis = (grp, v) => grp.split(' ').includes(v) ? '' : 'hidden';
-  const s = sheet(id ? 'Uredi unos' : 'Novi unos', `${fieldDiv('Vrsta', chips('vrsta', BIZ_VRSTE, r.vrsta))}
+  const s = sheet(id ? 'Uredi unos' : 'Novi unos', `${id ? '' : scanBlok()}${fieldDiv('Vrsta', chips('vrsta', BIZ_VRSTE, r.vrsta))}
     ${field('Iznos (€)', `<input name="iznos" inputmode="decimal" value="${r.iznos ? esc(String(num(r.iznos)).replace('.', ',')) : ''}" placeholder="0,00" required>`)}
     ${dateField('Datum', 'datum', r.datum)}
     <div data-v="Zarada" ${vis('Zarada', r.vrsta)}>${fieldDiv('Plaćanje', chips('placanje', ['Keš','Račun'], r.placanje || 'Keš'))}</div>
@@ -1706,6 +1714,117 @@ function editBiz(id){
     if (e.target.name === 'vrsta' || e.target.name === 'kategorija'){ const vr = s.f.querySelector('[name=vrsta]:checked').value;
       s.f.opis.placeholder = vr === 'Trošak' ? BIZ_HINT[s.f.querySelector('[name=kategorija]:checked').value] : 'npr. napojnice danas'; }
   });
+}
+
+/* ================= SKENIRANJE RAČUNA ================= */
+// 1) QR kod s fiskalnog računa (točan iznos i datum)  2) ako ga nema, čitanje teksta (UKUPNO, ZA PLATITI…)
+// Sve se radi na mobitelu: slika se nikamo ne šalje. Alati se s interneta učitaju samo kad se slika račun.
+const SCAN_CDN = {
+  jsqr: 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+  tess: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  worker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+  core: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+  lang: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+};
+const _skripte = {};
+function ucitajSkriptu(src){
+  return _skripte[src] ||= new Promise((ok, ne) => { const el = document.createElement('script'); el.src = src; el.onload = ok;
+    el.onerror = () => { delete _skripte[src]; el.remove(); ne(new Error('Ne mogu učitati alat za čitanje računa. Provjeri internet i pokušaj ponovno.')); };
+    document.head.appendChild(el); });
+}
+const scanBlok = () => `<div class="scan"><button type="button" class="btn ghost wide" data-act="scan">${IC.kamera}<span>Slikaj ili odaberi račun</span></button>
+  <input type="file" accept="image/*" class="scan-in" hidden><p class="scan-st" aria-live="polite" hidden></p></div>`;
+ACT['scan'] = (_, btn) => { if (!btn.disabled) btn.parentNode.querySelector('.scan-in').click(); };
+document.addEventListener('change', async e => {
+  if (!e.target.classList?.contains('scan-in')) return;
+  const inp = e.target, file = inp.files?.[0], box = inp.parentNode, f = inp.closest('form'), btn = $('button', box), st = $('.scan-st', box);
+  inp.value = ''; if (!file || !f) return;
+  const status = (t, cls = '') => { st.hidden = false; st.className = 'scan-st ' + cls; st.textContent = t; };
+  btn.disabled = true;
+  try {
+    const r = await citajRacun(file, status);
+    if (!r.iznos){ status('Iznos nisam pronašao. Upiši ga ručno.' + (r.datum ? ' Datum ' + fmtD(r.datum) + ' je upisan.' : ''), 'warn'); }
+    else status(`Pronađeno: ${eur(r.iznos)}${r.datum ? ', ' + fmtD(r.datum) : ''}${r.trg ? ', ' + r.trg : ''}${r.izvor === 'qr' ? ' (iz QR koda)' : ' (pročitano s računa, provjeri)'}.`, r.izvor === 'qr' ? 'ok' : '');
+    popuniRacun(f, r);
+  } catch (err) { status(err.message || String(err), 'warn'); }
+  btn.disabled = false;
+});
+function popuniRacun(f, r){
+  if (f.querySelector('[name=vrsta][value="Trošak"]') && r.iznos){ const v = f.querySelector('[name=vrsta][value="Trošak"]'); if (!v.checked){ v.checked = true; v.dispatchEvent(new Event('change', {bubbles: true})); } }
+  if (r.iznos && f.iznos){ f.iznos.value = String(r.iznos.toFixed(2)).replace('.', ','); f.iznos.dispatchEvent(new Event('input', {bubbles: true})); }
+  if (r.datum && f.datum){
+    f.datum.value = r.datum;
+    const b = f.datum.previousElementSibling; if (b?.classList.contains('dbtn')){ b.textContent = cap(fmtL(r.datum)); b.classList.remove('ph'); }
+    f.datum.dispatchEvent(new Event('change', {bubbles: true}));
+  }
+  if (r.trg && f.opis && !f.opis.value){ f.opis.value = r.trg; f.opis.dispatchEvent(new Event('input', {bubbles: true})); }
+}
+function slikaUCanvas(img, max){
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext('2d', {willReadFrequently: true}).drawImage(img, 0, 0, c.width, c.height); return c;
+}
+async function citajRacun(file, status){
+  status('Otvaram sliku…');
+  const url = URL.createObjectURL(file);
+  const img = await new Promise((ok, ne) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ne(new Error('Ovu sliku ne mogu otvoriti.')); i.src = url; });
+  try {
+    // 1) QR kod
+    status('Tražim QR kod…');
+    await ucitajSkriptu(SCAN_CDN.jsqr);
+    for (const max of [1600, 2400, 1000]){
+      if (max > 1600 && Math.max(img.naturalWidth, img.naturalHeight) <= 1600) continue;
+      const c = slikaUCanvas(img, max), d = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+      const q = jsQR(d.data, c.width, c.height, {inversionAttempts: 'attemptBoth'});
+      const r = q && citajQR(q.data);
+      if (r?.iznos) return {...r, izvor: 'qr'};
+      await new Promise(x => setTimeout(x));
+    }
+    // 2) tekst
+    status('QR kod nisam našao. Učitavam čitač teksta (prvi put traje malo dulje)…');
+    await ucitajSkriptu(SCAN_CDN.tess);
+    const c = slikaUCanvas(img, 2000), g = c.getContext('2d'), d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+    for (let i = 0; i < p.length; i += 4){ const y = .299 * p[i] + .587 * p[i + 1] + .114 * p[i + 2], v = Math.max(0, Math.min(255, (y - 128) * 1.5 + 128)); p[i] = p[i + 1] = p[i + 2] = v; }
+    g.putImageData(d, 0, 0);
+    const w = await Tesseract.createWorker('eng', 1, {workerPath: SCAN_CDN.worker, corePath: SCAN_CDN.core, langPath: SCAN_CDN.lang,
+      logger: m => { if (m.status === 'recognizing text') status(`Čitam račun… ${Math.round(m.progress * 100)} %`); }});
+    try { const {data} = await w.recognize(c); return {...citajTekstRacuna(data.text || ''), izvor: 'tekst'}; }
+    finally { w.terminate(); }
+  } finally { URL.revokeObjectURL(url); }
+}
+// Hrvatski fiskalni račun: QR kod s poveznicom na Poreznu (…?jir=…&datv=GGGGMMDD_SSMM&izn=iznos u centima)
+function citajQR(t){
+  let u; try { u = new URL(String(t).trim()); } catch { return null; }
+  const izn = u.searchParams.get('izn'), datv = u.searchParams.get('datv') || '';
+  if (!izn) return null;
+  const n = /[.,]/.test(izn) ? parseEur(izn) : Number(izn) / 100;
+  const m = datv.match(/^(\d{4})(\d{2})(\d{2})/);
+  return {iznos: n > 0 ? Math.round(n * 100) / 100 : 0, datum: m && validD(`${m[1]}-${m[2]}-${m[3]}`) ? `${m[1]}-${m[2]}-${m[3]}` : '', trg: ''};
+}
+function citajTekstRacuna(text){
+  const linije = String(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const iznosi = l => [...l.replace(/[Oo](?=\d)|(?<=\d)[Oo]/g, '0').matchAll(/(\d{1,3}(?:[.\s]\d{3})+|\d+)\s?[,.]\s?(\d{2})(?![\d.,])/g)]
+    .map(m => Number(m[1].replace(/[.\s]/g, '') + '.' + m[2])).filter(n => n > 0 && n < 100000);
+  const norm = l => l.toUpperCase().replace(/Š/g, 'S').replace(/[ČĆ]/g, 'C').replace(/Ž/g, 'Z').replace(/Đ/g, 'D');
+  const KLJUC = ['ZA PLATITI', 'ZA PLACANJE', 'SVEUKUPNO', 'UKUPNO', 'UKUPAN IZNOS', 'TOTAL', 'IZNOS RACUNA', 'IZNOS'];
+  const NE = /PDV|POREZ|OSNOVIC|POPUST|USTED|PRIMLJENO|VRACENO|POVRAT|KUSUR|STOPA|BODOV|NAKNADA ZA/;
+  let iznos = 0;
+  for (const k of KLJUC){
+    for (let i = 0; i < linije.length && !iznos; i++){
+      const L = norm(linije[i]); if (!L.includes(k) || NE.test(L)) continue;
+      const a = iznosi(linije[i]); if (a.length){ iznos = a[a.length - 1]; break; }
+      const b = linije[i + 1] ? iznosi(linije[i + 1]) : []; if (b.length && !NE.test(norm(linije[i + 1]))) iznos = b[b.length - 1];
+    }
+    if (iznos) break;
+  }
+  if (!iznos){ const sve = linije.filter(l => !NE.test(norm(l))).flatMap(iznosi); if (sve.length) iznos = Math.max(...sve); }
+  let datum = '';
+  for (const l of linije){ const m = l.match(/(?<!\d)(\d{1,2})\s?[./-]\s?(\d{1,2})\s?[./-]\s?(20\d{2}|\d{2})(?!\d)/);
+    if (m){ const y = m[3].length === 2 ? '20' + m[3] : m[3], d = `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; if (validD(d) && !isNaN(parseD(d)) && Math.abs(daysFrom(d)) < 400){ datum = d; break; } } }
+  const vrh = linije.slice(0, 10).join(' ');
+  const t = trgovine(true).find(x => new RegExp('(^|[^a-zčćđšž])' + low(x.naziv).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-zčćđšž]|$)', 'i').test(low(vrh)))
+         || trgovine(true).find(x => x.naziv.length > 3 && low(text).includes(low(x.naziv)));
+  return {iznos, datum, trg: t ? t.naziv : ''};
 }
 
 /* ================= DANAS ================= */
